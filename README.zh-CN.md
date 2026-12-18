@@ -9,7 +9,7 @@
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](CONTRIBUTING.md)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square)](LICENSE)
 
-[**官网**](https://mogud.github.io/lin/) · [**用户手册**](https://mogud.github.io/lin/guide/) · [**API 文档**](https://mogud.github.io/lin/docs/) · [**包索引**](https://mogud.github.io/lin-index/) · [**缺失项 / 认领**](https://github.com/mogud/awesome-lin/issues)
+[**官网**](https://mogud.github.io/lin/) · [**用户手册**](https://mogud.github.io/lin/guide/) · [**API 文档**](https://mogud.github.io/lin/docs/) · [**包索引**](https://mogud.github.io/lin-index/) · [**缺失项 / 认领**](https://github.com/lin-community/awesome-lin/issues)
 
 [English](README.md) | 简体中文
 
@@ -89,15 +89,15 @@
 
 - **`std.cli`** `(std)` — 内置命令行参数解析。
 - **`std.log`** `(std)` — 内置结构化日志。
-- [mogud/ansi](https://github.com/mogud/ansi) `(pkg)` — 零依赖 ANSI 终端颜色、24 位真彩色与转义序列剥离。`lin add mogud/ansi`
+- [lin-community/ansi](https://github.com/lin-community/ansi) `(pkg)` — 零依赖 ANSI 终端颜色、24 位真彩色与转义序列剥离。`lin add lin-community/ansi`
 
 ### 缺失 / 求补全
 
 | 项目 | 归属 | 难度 | 状态 | 认领 / 讨论 |
 | :--- | :---: | :---: | :---: | :--- |
-| 终端表格与对齐排版 | `pkg` | 简单 | ⚪ 待认领 | [发起 Issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Terminal+table+formatter) |
-| 进度条与加载动画 | `pkg` | 简单 | ⚪ 待认领 | [发起 Issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Progress+bar+and+spinner) |
-| 交互式输入提示 / TUI | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Interactive+CLI+prompts) |
+| 终端表格与对齐排版 | `pkg` | 简单 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Terminal+table+formatter) |
+| 进度条与加载动画 | `pkg` | 简单 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Progress+bar+and+spinner) |
+| 交互式输入提示 / TUI | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Interactive+CLI+prompts) |
 
 ---
 
@@ -112,11 +112,11 @@
 
 | 项目 | 归属 | 难度 | 状态 | 认领 / 讨论 |
 | :--- | :---: | :---: | :---: | :--- |
-| 包起始模板仓（`lin-pkg-template`） | `tool` | 简单 | ⚪ 待认领 | [发起 Issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+lin-pkg-template) |
-| Tree-sitter 语法定义（`tree-sitter-lin`） | `tool` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+tree-sitter-lin) |
-| Neovim 插件 / LSP 配置 | `tool` | 简单 | ⚪ 待认领 | [发起 Issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Neovim+plugin) |
-| Zed 扩展 | `tool` | 简单 | ⚪ 待认领 | [发起 Issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Zed+extension) |
-| JetBrains IDE 插件 | `tool` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+JetBrains+plugin) |
+| 包起始模板仓（`lin-pkg-template`） | `tool` | 简单 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+lin-pkg-template) |
+| Tree-sitter 语法定义（`tree-sitter-lin`） | `tool` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+tree-sitter-lin) |
+| Neovim 插件 / LSP 配置 | `tool` | 简单 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Neovim+plugin) |
+| Zed 扩展 | `tool` | 简单 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Zed+extension) |
+| JetBrains IDE 插件 | `tool` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+JetBrains+plugin) |
 
 ---
 
@@ -131,11 +131,11 @@
 
 | 项目 | 归属 | 难度 | 状态 | 认领 / 讨论 |
 | :--- | :---: | :---: | :---: | :--- |
-| HTTP 路由与中间件 | `pkg` | 简单 | ⚪ 待认领 | [发起 Issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+HTTP+router) |
-| URL / Query / Form 解析 | `pkg` | 简单 | ⚪ 待认领 | [发起 Issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+URL+parser) |
-| WebSocket 客户端与服务端 | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+WebSocket+package) |
-| TLS 1.3 / HTTPS | `pkg` 或 `ffi` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+TLS+1.3+%2F+HTTPS) |
-| gRPC / HTTP/2 | `pkg` + `gen` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+gRPC+package) |
+| HTTP 路由与中间件 | `pkg` | 简单 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+HTTP+router) |
+| URL / Query / Form 解析 | `pkg` | 简单 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+URL+parser) |
+| WebSocket 客户端与服务端 | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+WebSocket+package) |
+| TLS 1.3 / HTTPS | `pkg` 或 `ffi` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+TLS+1.3+%2F+HTTPS) |
+| gRPC / HTTP/2 | `pkg` + `gen` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+gRPC+package) |
 
 ---
 
@@ -145,11 +145,11 @@
 
 | 项目 | 归属 | 难度 | 状态 | 认领 / 讨论 |
 | :--- | :---: | :---: | :---: | :--- |
-| SQLite 绑定 | `ffi` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+SQLite+binding) |
-| Redis 客户端（RESP2/RESP3） | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Redis+client) |
-| PostgreSQL 客户端 | `pkg` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+PostgreSQL+client) |
-| MySQL 客户端 | `pkg` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+MySQL+client) |
-| S3 兼容对象存储客户端 | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+S3+client) |
+| SQLite 绑定 | `ffi` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+SQLite+binding) |
+| Redis 客户端（RESP2/RESP3） | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Redis+client) |
+| PostgreSQL 客户端 | `pkg` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+PostgreSQL+client) |
+| MySQL 客户端 | `pkg` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+MySQL+client) |
+| S3 兼容对象存储客户端 | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+S3+client) |
 
 ---
 
@@ -159,10 +159,10 @@
 
 | 项目 | 归属 | 难度 | 状态 | 认领 / 讨论 |
 | :--- | :---: | :---: | :---: | :--- |
-| Prometheus 指标导出器 | `pkg` | 简单 | ⚪ 待认领 | [发起 Issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Prometheus+metrics) |
-| NATS 客户端 | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+NATS+client) |
-| OpenTelemetry 追踪与指标 | `pkg` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+OpenTelemetry+SDK) |
-| Kafka / RabbitMQ 客户端 | `pkg` 或 `ffi` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Kafka+%2F+RabbitMQ+client) |
+| Prometheus 指标导出器 | `pkg` | 简单 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Prometheus+metrics) |
+| NATS 客户端 | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+NATS+client) |
+| OpenTelemetry 追踪与指标 | `pkg` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+OpenTelemetry+SDK) |
+| Kafka / RabbitMQ 客户端 | `pkg` 或 `ffi` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Kafka+%2F+RabbitMQ+client) |
 
 ---
 
@@ -176,9 +176,9 @@
 
 | 项目 | 归属 | 难度 | 状态 | 认领 / 讨论 |
 | :--- | :---: | :---: | :---: | :--- |
-| TypeScript `.d.ts` 声明生成器 | `gen` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+TypeScript+.d.ts+generator) |
-| DOM / Web API 绑定（Canvas、Fetch、Audio） | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+DOM+%2F+Web+API+bindings) |
-| Web UI 组件框架 | `pkg` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Web+UI+framework) |
+| TypeScript `.d.ts` 声明生成器 | `gen` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+TypeScript+.d.ts+generator) |
+| DOM / Web API 绑定（Canvas、Fetch、Audio） | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+DOM+%2F+Web+API+bindings) |
+| Web UI 组件框架 | `pkg` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Web+UI+framework) |
 
 ---
 
@@ -192,9 +192,9 @@
 
 | 项目 | 归属 | 难度 | 状态 | 认领 / 讨论 |
 | :--- | :---: | :---: | :---: | :--- |
-| Android（JNI / Kotlin）桥接与模板 | `gen` + `tool` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Android+Kotlin+bridge) |
-| iOS（Swift / XCFramework）桥接与模板 | `gen` + `tool` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+iOS+Swift+bridge) |
-| OpenHarmony（ArkTS / NAPI）桥接 | `gen` + `tool` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+OpenHarmony+ArkTS+bridge) |
+| Android（JNI / Kotlin）桥接与模板 | `gen` + `tool` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Android+Kotlin+bridge) |
+| iOS（Swift / XCFramework）桥接与模板 | `gen` + `tool` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+iOS+Swift+bridge) |
+| OpenHarmony（ArkTS / NAPI）桥接 | `gen` + `tool` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+OpenHarmony+ArkTS+bridge) |
 
 ---
 
@@ -204,9 +204,9 @@
 
 | 项目 | 归属 | 难度 | 状态 | 认领 / 讨论 |
 | :--- | :---: | :---: | :---: | :--- |
-| 跨平台窗口与输入库 | `ffi` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Cross-platform+window+library) |
-| 系统托盘与原生文件对话框 | `ffi` | 简单 | ⚪ 待认领 | [发起 Issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Native+dialogs+and+tray) |
-| 跨平台 GUI 库 | `pkg` 或 `ffi` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Cross-platform+GUI+library) |
+| 跨平台窗口与输入库 | `ffi` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Cross-platform+window+library) |
+| 系统托盘与原生文件对话框 | `ffi` | 简单 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Native+dialogs+and+tray) |
+| 跨平台 GUI 库 | `pkg` 或 `ffi` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Cross-platform+GUI+library) |
 
 ---
 
@@ -222,12 +222,12 @@
 
 | 项目 | 归属 | 难度 | 状态 | 认领 / 讨论 |
 | :--- | :---: | :---: | :---: | :--- |
-| 2D/3D 向量、矩阵与四元数数学库 | `pkg` | 简单 | ⚪ 待认领 | [发起 Issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+2D%2F3D+math+library) |
-| PNG / JPEG 图像编解码 | `pkg` 或 `ffi` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Image+codec) |
-| 音频播放 / DSP 绑定（如 miniaudio） | `ffi` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Audio+bindings) |
-| SDL3 / Raylib / GLFW 绑定 | `ffi` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+SDL3+%2F+Raylib+bindings) |
-| WebGPU / Vulkan / OpenGL 绑定 | `ffi` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+WebGPU+%2F+Vulkan+bindings) |
-| 可复用 Godot 4 GDExtension SDK | `pkg` + `gen` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Godot+4+GDExtension+SDK) |
+| 2D/3D 向量、矩阵与四元数数学库 | `pkg` | 简单 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+2D%2F3D+math+library) |
+| PNG / JPEG 图像编解码 | `pkg` 或 `ffi` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Image+codec) |
+| 音频播放 / DSP 绑定（如 miniaudio） | `ffi` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Audio+bindings) |
+| SDL3 / Raylib / GLFW 绑定 | `ffi` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+SDL3+%2F+Raylib+bindings) |
+| WebGPU / Vulkan / OpenGL 绑定 | `ffi` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+WebGPU+%2F+Vulkan+bindings) |
+| 可复用 Godot 4 GDExtension SDK | `pkg` + `gen` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Godot+4+GDExtension+SDK) |
 
 ---
 
@@ -241,9 +241,9 @@
 
 | 项目 | 归属 | 难度 | 状态 | 认领 / 讨论 |
 | :--- | :---: | :---: | :---: | :--- |
-| 极简帧缓冲 / 2D 绘图辅助（`@NoGC`） | `pkg` | 简单 | ⚪ 待认领 | [发起 Issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Bare-metal+2D+draw+helpers) |
-| MCU / 开发板 HAL 包（STM32、ESP32-C3、RP2040 等） | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+MCU+HAL+package) |
-| MQTT / CoAP 物联网客户端 | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+MQTT+client) |
+| 极简帧缓冲 / 2D 绘图辅助（`@NoGC`） | `pkg` | 简单 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Bare-metal+2D+draw+helpers) |
+| MCU / 开发板 HAL 包（STM32、ESP32-C3、RP2040 等） | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+MCU+HAL+package) |
+| MQTT / CoAP 物联网客户端 | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+MQTT+client) |
 
 ---
 
@@ -253,10 +253,10 @@
 
 | 项目 | 归属 | 难度 | 状态 | 认领 / 讨论 |
 | :--- | :---: | :---: | :---: | :--- |
-| 矩阵 / 张量与线性代数 | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Matrix+and+linear+algebra) |
-| ONNX Runtime / llama.cpp 绑定 | `ffi` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+ONNX+%2F+llama.cpp+bindings) |
-| OpenAI / LLM HTTP API 客户端 | `pkg` | 简单 | ⚪ 待认领 | [发起 Issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+LLM+HTTP+client) |
-| DataFrame / Parquet 库 | `pkg` 或 `ffi` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+DataFrame+%2F+Parquet) |
+| 矩阵 / 张量与线性代数 | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Matrix+and+linear+algebra) |
+| ONNX Runtime / llama.cpp 绑定 | `ffi` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+ONNX+%2F+llama.cpp+bindings) |
+| OpenAI / LLM HTTP API 客户端 | `pkg` | 简单 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+LLM+HTTP+client) |
+| DataFrame / Parquet 库 | `pkg` 或 `ffi` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+DataFrame+%2F+Parquet) |
 
 ---
 
@@ -270,10 +270,10 @@
 
 | 项目 | 归属 | 难度 | 状态 | 认领 / 讨论 |
 | :--- | :---: | :---: | :---: | :--- |
-| HMAC / HKDF / SHA-512 | `pkg` | 简单 | ⚪ 待认领 | [发起 Issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+HMAC+and+SHA-512) |
-| JWT 签发与校验 / OAuth2 | `pkg` | 简单 | ⚪ 待认领 | [发起 Issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+JWT+library) |
-| 密码哈希（Argon2 / bcrypt） | `pkg` 或 `ffi` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Argon2+%2F+bcrypt) |
-| AES-GCM / ChaCha20-Poly1305 / Ed25519 | `pkg` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Modern+crypto+primitives) |
+| HMAC / HKDF / SHA-512 | `pkg` | 简单 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+HMAC+and+SHA-512) |
+| JWT 签发与校验 / OAuth2 | `pkg` | 简单 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+JWT+library) |
+| 密码哈希（Argon2 / bcrypt） | `pkg` 或 `ffi` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Argon2+%2F+bcrypt) |
+| AES-GCM / ChaCha20-Poly1305 / Ed25519 | `pkg` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Modern+crypto+primitives) |
 
 ---
 
@@ -282,17 +282,17 @@
 ### 已有
 
 - **`std.json`** `(std)` — 内置 JSON 支持，配合零反射 `@Serialize` 代码生成。
-- [mogud/dotenv](https://github.com/mogud/dotenv) `(pkg)` — 解析 `.env` 文件并加载环境变量，零依赖。`lin add mogud/dotenv`
+- [lin-community/dotenv](https://github.com/lin-community/dotenv) `(pkg)` — 解析 `.env` 文件并加载环境变量，零依赖。`lin add lin-community/dotenv`
 
 ### 缺失 / 求补全
 
 | 项目 | 归属 | 难度 | 状态 | 认领 / 讨论 |
 | :--- | :---: | :---: | :---: | :--- |
-| TOML 解析与序列化 | `pkg` | 简单 | ⚪ 待认领 | [发起 Issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+TOML+parser) |
-| CSV 读写（RFC 4180） | `pkg` | 简单 | ⚪ 待认领 | [发起 Issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+CSV+reader+and+writer) |
-| YAML 1.2 解析器 | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+YAML+parser) |
-| MessagePack / CBOR 编解码 | `pkg` + `gen` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+MessagePack+codec) |
-| Protobuf Schema 与代码生成 | `pkg` + `gen` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Protobuf+codegen) |
+| TOML 解析与序列化 | `pkg` | 简单 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+TOML+parser) |
+| CSV 读写（RFC 4180） | `pkg` | 简单 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+CSV+reader+and+writer) |
+| YAML 1.2 解析器 | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+YAML+parser) |
+| MessagePack / CBOR 编解码 | `pkg` + `gen` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+MessagePack+codec) |
+| Protobuf Schema 与代码生成 | `pkg` + `gen` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Protobuf+codegen) |
 
 ---
 
@@ -302,17 +302,17 @@
 
 - **`std.strings`** `(std)` — 内置字符串工具与 `StringBuilder`。
 - **`std.encoding`** `(std)` — 内置 Hex 与 Base64 编解码。
-- [mogud/uuid](https://github.com/mogud/uuid) `(pkg)` — 纯 Lin 实现的 RFC 9562 UUID v4（随机）与 v7（时间有序）生成和解析。`lin add mogud/uuid`
-- [mogud/semver](https://github.com/mogud/semver) `(pkg)` — 纯 Lin 实现的 SemVer 2.0.0 解析、比较与版本约束匹配。`lin add mogud/semver`
+- [lin-community/uuid](https://github.com/lin-community/uuid) `(pkg)` — 纯 Lin 实现的 RFC 9562 UUID v4（随机）与 v7（时间有序）生成和解析。`lin add lin-community/uuid`
+- [lin-community/semver](https://github.com/lin-community/semver) `(pkg)` — 纯 Lin 实现的 SemVer 2.0.0 解析、比较与版本约束匹配。`lin add lin-community/semver`
 
 ### 缺失 / 求补全
 
 | 项目 | 归属 | 难度 | 状态 | 认领 / 讨论 |
 | :--- | :---: | :---: | :---: | :--- |
-| Glob 通配符匹配 | `pkg` | 简单 | ⚪ 待认领 | [发起 Issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Glob+pattern+matcher) |
-| ULID / NanoID 生成器 | `pkg` | 简单 | ⚪ 待认领 | [发起 Issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+ULID+and+NanoID) |
-| Markdown 解析器 | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Markdown+parser) |
-| 正则表达式引擎（线性时间） | `pkg` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Regex+engine) |
+| Glob 通配符匹配 | `pkg` | 简单 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Glob+pattern+matcher) |
+| ULID / NanoID 生成器 | `pkg` | 简单 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+ULID+and+NanoID) |
+| Markdown 解析器 | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Markdown+parser) |
+| 正则表达式引擎（线性时间） | `pkg` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Regex+engine) |
 
 ---
 
@@ -322,9 +322,9 @@
 
 | 项目 | 归属 | 难度 | 状态 | 认领 / 讨论 |
 | :--- | :---: | :---: | :---: | :--- |
-| `tar` 归档读写 | `pkg` | 简单 | ⚪ 待认领 | [发起 Issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+tar+archive+package) |
-| `gzip` / `deflate` / `zlib` | `pkg` 或 `ffi` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+gzip+%2F+deflate) |
-| `zip` 归档读写 | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+zip+archive+package) |
+| `tar` 归档读写 | `pkg` | 简单 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+tar+archive+package) |
+| `gzip` / `deflate` / `zlib` | `pkg` 或 `ffi` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+gzip+%2F+deflate) |
+| `zip` 归档读写 | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+zip+archive+package) |
 
 ---
 
@@ -339,8 +339,8 @@
 
 | 项目 | 归属 | 难度 | 状态 | 认领 / 讨论 |
 | :--- | :---: | :---: | :---: | :--- |
-| 常用派生生成器（`@Debug`、`@Clone`、`@Builder`） | `gen` | 简单 | ⚪ 待认领 | [发起 Issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Derive+source+generators) |
-| 声明式 CLI 参数解析生成器 | `gen` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+CLI+source+generator) |
+| 常用派生生成器（`@Debug`、`@Clone`、`@Builder`） | `gen` | 简单 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Derive+source+generators) |
+| 声明式 CLI 参数解析生成器 | `gen` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+CLI+source+generator) |
 
 ---
 
@@ -359,7 +359,7 @@
 
 ## 如何参与贡献
 
-1. **挑选或提出项目**：浏览上方的「缺失 / 求补全」表格，或提交一个 [Wanted Package Issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml)。
+1. **挑选或提出项目**：浏览上方的「缺失 / 求补全」表格，或提交一个 [Wanted Package Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml)。
 2. **认领任务**：在对应 Issue 下回复并附上你的仓库链接。认领后若 **14 天**内无可见代码或进展，可能会重新开放给其他贡献者。
 3. **开发并发布**：编写测试并通过 `lin test`，运行 `lin publish --dry-run` 验证后发布到 [`lin-index`](https://mogud.github.io/lin-index/)。
 4. **更新清单**：提一个简短 PR，将条目从「缺失 / 求补全」移到「已有」（欢迎同步更新 `README.md` 与 `README.zh-CN.md`）。
