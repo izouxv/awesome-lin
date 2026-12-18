@@ -4,12 +4,12 @@
 
 精选的 **Lin** 生态清单：涵盖社区包、开发工具、实战案例与**当前缺失的生态项**——将经典的 `awesome` 导航与覆盖全行业的 *Are We Ready Yet?* 进度总览合二为一。
 
-[![Lin](https://img.shields.io/badge/Lin-mogud%2Flin-007ACC?style=flat-square)](https://github.com/mogud/lin)
-[![Package Index](https://img.shields.io/badge/Index-lin--index-2E8B57?style=flat-square)](https://mogud.github.io/lin-index/)
+[![Lin](https://img.shields.io/badge/Lin-linlang-dev%2Flin-007ACC?style=flat-square)](https://github.com/linlang-dev/lin)
+[![Package Index](https://img.shields.io/badge/Index-lin--index-2E8B57?style=flat-square)](https://linlang-dev.github.io/lin-index/)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](CONTRIBUTING.md)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square)](LICENSE)
 
-[**官网**](https://mogud.github.io/lin/) · [**用户手册**](https://mogud.github.io/lin/guide/) · [**API 文档**](https://mogud.github.io/lin/docs/) · [**包索引**](https://mogud.github.io/lin-index/) · [**缺失项 / 认领**](https://github.com/lin-community/awesome-lin/issues)
+[**官网**](https://linlang-dev.github.io/lin/) · [**用户手册**](https://linlang-dev.github.io/lin/guide/) · [**API 文档**](https://linlang-dev.github.io/lin/docs/) · [**包索引**](https://linlang-dev.github.io/lin-index/) · [**缺失项 / 认领**](https://github.com/lin-community/awesome-lin/issues)
 
 [English](README.md) | 简体中文
 
@@ -18,7 +18,7 @@
 ---
 
 > **与 `lin-index` 的区别：**
-> [`lin-index`](https://mogud.github.io/lin-index/) 是官方全量静态包索引与版本真相源（驱动 `lin search` / `lin add` / `lin publish`）。
+> [`lin-index`](https://linlang-dev.github.io/lin-index/) 是官方全量静态包索引与版本真相源（驱动 `lin search` / `lin add` / `lin publish`）。
 > **本仓库**按**标准软件行业领域**组织，以匹配 Lin 的全栈定位——同时展示已有能力与**当前缺失（包括尚属空白的领域）**，方便各方向开发者直观找到切入点。
 
 ## 生态就绪度（Are We Ready Yet?）
@@ -76,9 +76,9 @@
 
 ## 官方与核心
 
-- [mogud/lin](https://github.com/mogud/lin) — 自举的 Lin 编译器、运行时、`core` 与 `std` 标准库及 CLI 工具链（22 个目标平台，零外部链接器）。
-- [mogud/lin-index](https://github.com/mogud/lin-index) — 官方静态包索引，驱动 `lin search`、`lin info`、`lin add` 与 `lin publish`。
-- **标准库（`std`）** — 内置 `alloc`、`cli`、`encoding`、`ffi`、`fs`、`gen`、`hash`、`hot`、`http`、`json`、`log`、`net`、`os`、`path`、`rand`、`runtime`、`strings`、`sync`、`testing`、`time`。（[API 文档](https://mogud.github.io/lin/docs/)）
+- [linlang-dev/lin](https://github.com/linlang-dev/lin) — 自举的 Lin 编译器、运行时、`core` 与 `std` 标准库及 CLI 工具链（22 个目标平台，零外部链接器）。
+- [linlang-dev/lin-index](https://github.com/linlang-dev/lin-index) — 官方静态包索引，驱动 `lin search`、`lin info`、`lin add` 与 `lin publish`。
+- **标准库（`std`）** — 内置 `alloc`、`cli`、`encoding`、`ffi`、`fs`、`gen`、`hash`、`hot`、`http`、`json`、`log`、`net`、`os`、`path`、`rand`、`runtime`、`strings`、`sync`、`testing`、`time`。（[API 文档](https://linlang-dev.github.io/lin/docs/)）
 - **零 OS 核心库（`core`）** — 内置 `arch`、`atomic`、`bits`、`buf`、`embed`、`fmt`、`math`、`mem`、`mmio`、`sync`，面向 `bare` 与 `@NoGC` 场景。
 
 ---
@@ -105,7 +105,7 @@
 
 ### 已有
 
-- **`lin lsp` 与 VS Code 插件** `(tool)` — 内置语言服务器（跳转定义、引用、重命名、补全、`@When` 灰显）与 `.vsix` 插件，随 [Lin Releases](https://github.com/mogud/lin/releases/latest) 发布。
+- **`lin lsp` 与 VS Code 插件** `(tool)` — 内置语言服务器（跳转定义、引用、重命名、补全、`@When` 灰显）与 `.vsix` 插件，随 [Lin Releases](https://github.com/linlang-dev/lin/releases/latest) 发布。
 - **`lin fmt` / `lin test` / `lin bench` / `lin doc`** `(tool)` — 格式化、并行缓存测试运行器、基准测试与离线 HTML/Markdown API 文档生成。
 
 ### 缺失 / 求补全
@@ -361,7 +361,7 @@
 
 1. **挑选或提出项目**：浏览上方的「缺失 / 求补全」表格，或提交一个 [Wanted Package Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml)。
 2. **认领任务**：在对应 Issue 下回复并附上你的仓库链接。认领后若 **14 天**内无可见代码或进展，可能会重新开放给其他贡献者。
-3. **开发并发布**：编写测试并通过 `lin test`，运行 `lin publish --dry-run` 验证后发布到 [`lin-index`](https://mogud.github.io/lin-index/)。
+3. **开发并发布**：编写测试并通过 `lin test`，运行 `lin publish --dry-run` 验证后发布到 [`lin-index`](https://linlang-dev.github.io/lin-index/)。
 4. **更新清单**：提一个简短 PR，将条目从「缺失 / 求补全」移到「已有」（欢迎同步更新 `README.md` 与 `README.zh-CN.md`）。
 
 关于 `std` 与第三方包的边界及收录要求，请参考 [CONTRIBUTING.md](CONTRIBUTING.md)。

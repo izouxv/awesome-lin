@@ -12,7 +12,7 @@ body:
         - "ffi (C / native library binding)"
         - "gen (Source Generator plugin)"
         - "tool (editor / CLI / template)"
-        - "std-candidate (needs discussion in mogud/lin)"
+        - "std-candidate (needs discussion in linlang-dev/lin)"
     validations:
       required: true
   - type: dropdown
