@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: "Compiler, Runtime & std Issues (mogud/lin)"
+    url: https://github.com/mogud/lin/issues
+    about: Report compiler bugs, runtime issues, or standard library proposals.
+  - name: "Publish / Browse Packages (lin-index)"
+    url: https://mogud.github.io/lin-index/
+    about: Search existing packages or register a published package in the official index.

@@ -1,0 +1,58 @@
+name: Wanted Package / Tool
+description: Propose or claim a missing Lin package, binding, source generator, or developer tool.
+title: "Wanted: "
+labels: ["wanted", "help wanted"]
+body:
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Scope
+      options:
+        - "pkg (third-party lin-index package)"
+        - "ffi (C / native library binding)"
+        - "gen (Source Generator plugin)"
+        - "tool (editor / CLI / template)"
+        - "std-candidate (needs discussion in mogud/lin)"
+    validations:
+      required: true
+  - type: dropdown
+    id: difficulty
+    attributes:
+      label: Estimated Difficulty
+      options:
+        - Easy (1-2 days, great first package)
+        - Medium (1-2 weeks)
+        - Hard (large spec or FFI/runtime complexity)
+    validations:
+      required: true
+  - type: textarea
+    id: mvp
+    attributes:
+      label: MVP Scope (v0.1)
+      description: What should the first usable release support? Also note what is explicitly out of scope.
+      placeholder: |
+        - Must support: ...
+        - Out of scope for v0.1: ...
+    validations:
+      required: true
+  - type: textarea
+    id: reference
+    attributes:
+      label: Reference API / Spec
+      description: Link to an RFC or a well-known library in another language (e.g. Go, Rust, Zig) for inspiration.
+    validations:
+      required: false
+  - type: textarea
+    id: blockers
+    attributes:
+      label: Blockers or Target Requirements
+      description: Does this depend on any missing compiler/std feature? Should it support wasm32, js, or @NoGC / bare?
+    validations:
+      required: false
+  - type: textarea
+    id: claim
+    attributes:
+      label: Claiming (optional)
+      description: If you are claiming this item now, share your repository URL or rough timeline.
+    validations:
+      required: false

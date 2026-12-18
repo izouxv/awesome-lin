@@ -1,0 +1,371 @@
+<div align="center">
+
+# Awesome Lin
+
+A curated list of **Lin** packages, tools, showcase projects, and **missing ecosystem pieces** — combining a classic `awesome` directory with an industry-wide *Are We Ready Yet?* snapshot.
+
+[![Lin](https://img.shields.io/badge/Lin-mogud%2Flin-007ACC?style=flat-square)](https://github.com/mogud/lin)
+[![Package Index](https://img.shields.io/badge/Index-lin--index-2E8B57?style=flat-square)](https://mogud.github.io/lin-index/)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](CONTRIBUTING.md)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square)](LICENSE)
+
+[**Website**](https://mogud.github.io/lin/) · [**User Guide**](https://mogud.github.io/lin/guide/) · [**API Docs**](https://mogud.github.io/lin/docs/) · [**Package Index**](https://mogud.github.io/lin-index/) · [**Wanted Issues**](https://github.com/mogud/awesome-lin/issues)
+
+English | [简体中文](README.zh-CN.md)
+
+</div>
+
+---
+
+> **How this differs from `lin-index`:**
+> [`lin-index`](https://mogud.github.io/lin-index/) is the official, complete package registry and source of truth for versions (`lin search` / `lin add` / `lin publish`).
+> **This repository** is organized by **standard industry domains** to reflect Lin's full-stack ambition — showing both what exists today and what is **still missing** (including empty fields), so contributors can clearly see where to make an impact.
+
+## Are We Ready Yet?
+
+Rated conservatively by **ecosystem maturity** (not just compiler target support). Click any domain to jump to its available items and wanted list:
+
+| Industry Domain | Status | What Works Today | Key Missing Pieces |
+| :--- | :---: | :--- | :--- |
+| [**CLI & Developer Tools**](#cli--developer-tools) | 🟢 Usable | Standalone binaries, `std.cli`/`fs`/`path`/`json`/`log`, plus `ansi`, `dotenv`, `semver`, `uuid` | `toml`, `yaml`, `regex`, tables, progress bars, interactive prompts |
+| [**IDE, Editors & Toolchain**](#editors--tooling) | 🟢 Usable | Built-in `lin lsp`, `fmt`, `test`, `bench`, `doc`, `lin-index`, DWARF debugging, VS Code extension | `tree-sitter-lin`, Neovim / Zed / JetBrains plugins, `lin-pkg-template` |
+| [**Web & Backend Services**](#web--backend-services) | 🟡 Early | `std.http`/`net`, M:N coroutines, IOCP/epoll/kqueue, zero-libc static Linux | **TLS/HTTPS**, HTTP router & middleware, WebSocket package, gRPC, GraphQL |
+| [**Web Frontend & WebAssembly**](#web-frontend--webassembly) | 🟡 Early | WASM32 & ES Module JS (`.mjs`) outputs (see `Lin Arena`, `Lin Synth`, `Pixel Studio`) | DOM / Web API bindings, TypeScript `.d.ts` generator, UI framework |
+| [**Games, Graphics & Audio**](#games-graphics--audio) | 🟡 Early | `--shared`/`--static`, zero-JIT `.lbc` hot updates, `std.ffi`, `std.gen` (see `Parcel Shift`, `Mosslight Defense`) | Reusable Godot 4 GDExtension SDK, SDL3/Raylib/GLFW, WebGPU/Vulkan, math, image/audio codecs |
+| [**Embedded, IoT & Bare-Metal**](#embedded-iot--bare-metal) | 🟡 Early | `bare` mode, `core.*`, RV32/64 & Cortex-M `.elf`/`.bin`/`.hex`/`.uf2` firmware (see `LinScope`) | MCU / board HAL drivers, RTOS bindings, MQTT / BLE / sensor libraries |
+| [**Mobile Development**](#mobile-development) | 🟠 Experimental | Zero-NDK/Xcode compilation to Android (16KB `.so`), OHOS, iOS & Simulator (`.a`/`.dylib`) | Kotlin / Swift / ArkTS bridge generators, mobile starter templates |
+| [**Desktop & GUI**](#desktop--gui) | 🟠 Experimental | Native executables and C FFI host interop (see `Star Typist`) | Cross-platform GUI library, window/input abstraction, font & 2D rendering |
+| [**Cloud Native & Distributed**](#cloud-native--distributed-systems) | 🟠 Experimental | Zero-libc `FROM scratch` Linux binaries, M:N concurrency, `std.log` | Message queues (NATS/Kafka/RabbitMQ), OpenTelemetry / Prometheus, service discovery |
+| [**Security & Cryptography**](#security--cryptography) | 🟠 Experimental | `std.hash` (CRC32, FNV-1a, SHA-256) | HMAC/HKDF/SHA-512, AES-GCM/ChaCha20/Ed25519, TLS/X.509, JWT/OAuth2, Argon2 |
+| [**Databases & Storage**](#databases--storage) | ⚪ Not Started | Raw TCP sockets (`std.net`) and C FFI (`std.ffi`) | SQLite, PostgreSQL, MySQL, Redis, embedded KV, S3 client, ORM / query builder |
+| [**Data, AI & Scientific**](#data-ai--scientific-computing) | ⚪ Not Started | `core.math` (no-GC scalar math), `std.json`, `std.rand` | Matrix/tensor & linear algebra, DataFrame/Parquet, ONNX/GGUF/LLM bindings, plotting |
+
+**Legend**
+
+- **Readiness:** `🟢 Usable` (ready for practical projects) · `🟡 Early` (core capabilities or real demos work; key packages missing) · `🟠 Experimental` (compiler/FFI/primitives exist; high-level libraries missing) · `⚪ Not Started` (no ecosystem packages yet)
+- **Item Status:** `⚪ Wanted` (open to claim) · `🟡 WIP` (in progress) · `🔴 Blocked` (waiting on compiler/`std` capability)
+- **Scope:** `std` (built-in standard library) · `pkg` (third-party `lin-index` package) · `gen` (Source Generator plugin) · `ffi` (C/native binding) · `tool` (editor/CLI tool)
+
+---
+
+## Contents
+
+- [Official & Core](#official--core)
+- **Industry Domains**
+  - [CLI & Developer Tools](#cli--developer-tools)
+  - [Editors & Tooling](#editors--tooling)
+  - [Web & Backend Services](#web--backend-services)
+  - [Databases & Storage](#databases--storage)
+  - [Cloud Native & Distributed Systems](#cloud-native--distributed-systems)
+  - [Web Frontend & WebAssembly](#web-frontend--webassembly)
+  - [Mobile Development](#mobile-development)
+  - [Desktop & GUI](#desktop--gui)
+  - [Games, Graphics & Audio](#games-graphics--audio)
+  - [Embedded, IoT & Bare-Metal](#embedded-iot--bare-metal)
+  - [Data, AI & Scientific Computing](#data-ai--scientific-computing)
+  - [Security & Cryptography](#security--cryptography)
+- **Cross-Cutting Foundations**
+  - [Configuration & Serialization](#configuration--serialization)
+  - [Text, Parsing & Identifiers](#text-parsing--identifiers)
+  - [Compression & Archives](#compression--archives)
+  - [Source Generators](#source-generators)
+- [Showcase Projects](#showcase-projects)
+- [How to Contribute](#how-to-contribute)
+
+---
+
+## Official & Core
+
+- [mogud/lin](https://github.com/mogud/lin) — The self-hosted Lin compiler, runtime, `core` & `std` libraries, and CLI toolchain (22 targets, zero external linker).
+- [mogud/lin-index](https://github.com/mogud/lin-index) — Official static package index powering `lin search`, `lin info`, `lin add`, and `lin publish`.
+- **Standard Library (`std`)** — Built-in `alloc`, `cli`, `encoding`, `ffi`, `fs`, `gen`, `hash`, `hot`, `http`, `json`, `log`, `net`, `os`, `path`, `rand`, `runtime`, `strings`, `sync`, `testing`, `time`. ([API Docs](https://mogud.github.io/lin/docs/))
+- **Zero-OS Core (`core`)** — Built-in `arch`, `atomic`, `bits`, `buf`, `embed`, `fmt`, `math`, `mem`, `mmio`, `sync` for `bare` and `@NoGC` code.
+
+---
+
+## CLI & Developer Tools
+
+### Available
+
+- **`std.cli`** `(std)` — Built-in command-line argument parsing.
+- **`std.log`** `(std)` — Built-in structured logging.
+- [mogud/ansi](https://github.com/mogud/ansi) `(pkg)` — Zero-dependency ANSI terminal colors, 24-bit TrueColor, and escape-sequence stripping. `lin add mogud/ansi`
+
+### Wanted
+
+| Item | Scope | Difficulty | Status | Claim / Discuss |
+| :--- | :---: | :---: | :---: | :--- |
+| Terminal tables & alignment | `pkg` | Easy | ⚪ Wanted | [Open issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Terminal+table+formatter) |
+| Progress bars & spinners | `pkg` | Easy | ⚪ Wanted | [Open issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Progress+bar+and+spinner) |
+| Interactive prompts / TUI | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Interactive+CLI+prompts) |
+
+---
+
+## Editors & Tooling
+
+### Available
+
+- **`lin lsp` & VS Code Extension** `(tool)` — Built-in language server (go-to-definition, references, rename, completion, `@When` dimming) and `.vsix` extension shipped in [Lin Releases](https://github.com/mogud/lin/releases/latest).
+- **`lin fmt` / `lin test` / `lin bench` / `lin doc`** `(tool)` — Formatter, parallel cached test runner, benchmark suite, and offline HTML/Markdown API doc generator.
+
+### Wanted
+
+| Item | Scope | Difficulty | Status | Claim / Discuss |
+| :--- | :---: | :---: | :---: | :--- |
+| Package starter template (`lin-pkg-template`) | `tool` | Easy | ⚪ Wanted | [Open issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+lin-pkg-template) |
+| Tree-sitter grammar (`tree-sitter-lin`) | `tool` | Medium | ⚪ Wanted | [Open issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+tree-sitter-lin) |
+| Neovim plugin / LSP config | `tool` | Easy | ⚪ Wanted | [Open issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Neovim+plugin) |
+| Zed extension | `tool` | Easy | ⚪ Wanted | [Open issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Zed+extension) |
+| JetBrains IDE plugin | `tool` | Hard | ⚪ Wanted | [Open issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+JetBrains+plugin) |
+
+---
+
+## Web & Backend Services
+
+### Available
+
+- **`std.net`** `(std)` — TCP/UDP sockets and pure-Lin DNS backed by async IOCP/epoll/kqueue netpoller.
+- **`std.http`** `(std)` — Lightweight HTTP client and server.
+
+### Wanted
+
+| Item | Scope | Difficulty | Status | Claim / Discuss |
+| :--- | :---: | :---: | :---: | :--- |
+| HTTP router & middleware | `pkg` | Easy | ⚪ Wanted | [Open issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+HTTP+router) |
+| URL / query / form parser | `pkg` | Easy | ⚪ Wanted | [Open issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+URL+parser) |
+| WebSocket client & server | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+WebSocket+package) |
+| TLS 1.3 / HTTPS | `pkg` or `ffi` | Hard | ⚪ Wanted | [Open issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+TLS+1.3+%2F+HTTPS) |
+| gRPC / HTTP/2 | `pkg` + `gen` | Hard | ⚪ Wanted | [Open issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+gRPC+package) |
+
+---
+
+## Databases & Storage
+
+### Wanted
+
+| Item | Scope | Difficulty | Status | Claim / Discuss |
+| :--- | :---: | :---: | :---: | :--- |
+| SQLite binding | `ffi` | Medium | ⚪ Wanted | [Open issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+SQLite+binding) |
+| Redis client (RESP2/RESP3) | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Redis+client) |
+| PostgreSQL client | `pkg` | Hard | ⚪ Wanted | [Open issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+PostgreSQL+client) |
+| MySQL client | `pkg` | Hard | ⚪ Wanted | [Open issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+MySQL+client) |
+| S3-compatible object storage client | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+S3+client) |
+
+---
+
+## Cloud Native & Distributed Systems
+
+### Wanted
+
+| Item | Scope | Difficulty | Status | Claim / Discuss |
+| :--- | :---: | :---: | :---: | :--- |
+| Prometheus metrics exporter | `pkg` | Easy | ⚪ Wanted | [Open issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Prometheus+metrics) |
+| NATS client | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+NATS+client) |
+| OpenTelemetry tracing & metrics | `pkg` | Hard | ⚪ Wanted | [Open issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+OpenTelemetry+SDK) |
+| Kafka / RabbitMQ client | `pkg` or `ffi` | Hard | ⚪ Wanted | [Open issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Kafka+%2F+RabbitMQ+client) |
+
+---
+
+## Web Frontend & WebAssembly
+
+### Available
+
+- **WASM32 & ES Module JS Backends** `(tool)` — Built-in `--target wasm32-wasi`, `wasm32-none`, and `js` / `js-web` / `js-none` (`.mjs`) with `@Export` and `@Extern` `globalThis` interop.
+
+### Wanted
+
+| Item | Scope | Difficulty | Status | Claim / Discuss |
+| :--- | :---: | :---: | :---: | :--- |
+| TypeScript `.d.ts` declaration generator | `gen` | Medium | ⚪ Wanted | [Open issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+TypeScript+.d.ts+generator) |
+| DOM / Web API bindings (Canvas, Fetch, Audio) | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+DOM+%2F+Web+API+bindings) |
+| Web UI component framework | `pkg` | Hard | ⚪ Wanted | [Open issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Web+UI+framework) |
+
+---
+
+## Mobile Development
+
+### Available
+
+- **Zero-Toolchain Mobile Targets** `(tool)` — Built-in cross-compilation to Android (`aarch64`/`x86_64`, 16KB-aligned `.so`), OpenHarmony (`aarch64`/`riscv64`/`loongarch64`), and iOS / Simulator (`.a`/`.dylib`).
+
+### Wanted
+
+| Item | Scope | Difficulty | Status | Claim / Discuss |
+| :--- | :---: | :---: | :---: | :--- |
+| Android (JNI / Kotlin) bridge & template | `gen` + `tool` | Medium | ⚪ Wanted | [Open issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Android+Kotlin+bridge) |
+| iOS (Swift / XCFramework) bridge & template | `gen` + `tool` | Medium | ⚪ Wanted | [Open issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+iOS+Swift+bridge) |
+| OpenHarmony (ArkTS / NAPI) bridge | `gen` + `tool` | Medium | ⚪ Wanted | [Open issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+OpenHarmony+ArkTS+bridge) |
+
+---
+
+## Desktop & GUI
+
+### Wanted
+
+| Item | Scope | Difficulty | Status | Claim / Discuss |
+| :--- | :---: | :---: | :---: | :--- |
+| Cross-platform window & input library | `ffi` | Medium | ⚪ Wanted | [Open issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Cross-platform+window+library) |
+| System tray & native file dialogs | `ffi` | Easy | ⚪ Wanted | [Open issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Native+dialogs+and+tray) |
+| Cross-platform GUI library | `pkg` or `ffi` | Hard | ⚪ Wanted | [Open issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Cross-platform+GUI+library) |
+
+---
+
+## Games, Graphics & Audio
+
+### Available
+
+- **`std.hot`** `(std)` — Zero-JIT `.lbc` hybrid hot-update runtime hooks (`LoadPatch`, `OnReload`, `RevertAll`).
+- **`std.ffi`** `(std)` — C ABI interop, `@Extern`, `@Export`, `@ReprC`, and `GcHandle` for embedding Lin in external hosts.
+- [mogud/lin-godot](https://github.com/mogud/lin-godot) — Parcel Shift showcase demonstrating Godot 4 GDExtension bindings, codegen, and hot updates.
+
+### Wanted
+
+| Item | Scope | Difficulty | Status | Claim / Discuss |
+| :--- | :---: | :---: | :---: | :--- |
+| 2D/3D vector, matrix & quaternion math | `pkg` | Easy | ⚪ Wanted | [Open issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+2D%2F3D+math+library) |
+| PNG / JPEG image codec | `pkg` or `ffi` | Medium | ⚪ Wanted | [Open issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Image+codec) |
+| Audio playback / DSP bindings (miniaudio, etc.) | `ffi` | Medium | ⚪ Wanted | [Open issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Audio+bindings) |
+| SDL3 / Raylib / GLFW bindings | `ffi` | Medium | ⚪ Wanted | [Open issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+SDL3+%2F+Raylib+bindings) |
+| WebGPU / Vulkan / OpenGL bindings | `ffi` | Hard | ⚪ Wanted | [Open issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+WebGPU+%2F+Vulkan+bindings) |
+| Reusable Godot 4 GDExtension SDK | `pkg` + `gen` | Hard | ⚪ Wanted | [Open issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Godot+4+GDExtension+SDK) |
+
+---
+
+## Embedded, IoT & Bare-Metal
+
+### Available
+
+- **`core.arch` / `core.mmio` / `core.sync`** `(std)` — Bare-metal register access, interrupts, atomics, and `@NoGC` primitives for RV32IMFD, RV64IMFD, and ARM Cortex-M.
+
+### Wanted
+
+| Item | Scope | Difficulty | Status | Claim / Discuss |
+| :--- | :---: | :---: | :---: | :--- |
+| Minimal framebuffer / 2D draw helpers (`@NoGC`) | `pkg` | Easy | ⚪ Wanted | [Open issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Bare-metal+2D+draw+helpers) |
+| MCU / board HAL packages (STM32, ESP32-C3, RP2040, etc.) | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+MCU+HAL+package) |
+| MQTT / CoAP IoT client | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+MQTT+client) |
+
+---
+
+## Data, AI & Scientific Computing
+
+### Wanted
+
+| Item | Scope | Difficulty | Status | Claim / Discuss |
+| :--- | :---: | :---: | :---: | :--- |
+| Matrix / tensor & linear algebra | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Matrix+and+linear+algebra) |
+| ONNX Runtime / llama.cpp bindings | `ffi` | Medium | ⚪ Wanted | [Open issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+ONNX+%2F+llama.cpp+bindings) |
+| OpenAI / LLM HTTP API client | `pkg` | Easy | ⚪ Wanted | [Open issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+LLM+HTTP+client) |
+| DataFrame / Parquet library | `pkg` or `ffi` | Hard | ⚪ Wanted | [Open issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+DataFrame+%2F+Parquet) |
+
+---
+
+## Security & Cryptography
+
+### Available
+
+- **`std.hash`** `(std)` — Built-in CRC32, FNV-1a, and SHA-256.
+
+### Wanted
+
+| Item | Scope | Difficulty | Status | Claim / Discuss |
+| :--- | :---: | :---: | :---: | :--- |
+| HMAC / HKDF / SHA-512 | `pkg` | Easy | ⚪ Wanted | [Open issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+HMAC+and+SHA-512) |
+| JWT sign & verify / OAuth2 | `pkg` | Easy | ⚪ Wanted | [Open issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+JWT+library) |
+| Password hashing (Argon2 / bcrypt) | `pkg` or `ffi` | Medium | ⚪ Wanted | [Open issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Argon2+%2F+bcrypt) |
+| AES-GCM / ChaCha20-Poly1305 / Ed25519 | `pkg` | Hard | ⚪ Wanted | [Open issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Modern+crypto+primitives) |
+
+---
+
+## Configuration & Serialization
+
+### Available
+
+- **`std.json`** `(std)` — Built-in JSON support paired with reflection-free `@Serialize` codegen.
+- [mogud/dotenv](https://github.com/mogud/dotenv) `(pkg)` — Lightweight, zero-dependency `.env` parser and loader. `lin add mogud/dotenv`
+
+### Wanted
+
+| Item | Scope | Difficulty | Status | Claim / Discuss |
+| :--- | :---: | :---: | :---: | :--- |
+| TOML parser & serializer | `pkg` | Easy | ⚪ Wanted | [Open issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+TOML+parser) |
+| CSV reader & writer (RFC 4180) | `pkg` | Easy | ⚪ Wanted | [Open issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+CSV+reader+and+writer) |
+| YAML 1.2 parser | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+YAML+parser) |
+| MessagePack / CBOR codec | `pkg` + `gen` | Medium | ⚪ Wanted | [Open issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+MessagePack+codec) |
+| Protobuf schema & codegen | `pkg` + `gen` | Hard | ⚪ Wanted | [Open issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Protobuf+codegen) |
+
+---
+
+## Text, Parsing & Identifiers
+
+### Available
+
+- **`std.strings`** `(std)` — Built-in string helpers and `StringBuilder`.
+- **`std.encoding`** `(std)` — Built-in Hex and Base64 codecs.
+- [mogud/uuid](https://github.com/mogud/uuid) `(pkg)` — Pure-Lin RFC 9562 UUID v4 (random) and UUID v7 (time-ordered) generator and parser. `lin add mogud/uuid`
+- [mogud/semver](https://github.com/mogud/semver) `(pkg)` — Pure-Lin SemVer 2.0.0 parser, comparator, and version constraint matcher. `lin add mogud/semver`
+
+### Wanted
+
+| Item | Scope | Difficulty | Status | Claim / Discuss |
+| :--- | :---: | :---: | :---: | :--- |
+| Glob pattern matcher | `pkg` | Easy | ⚪ Wanted | [Open issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Glob+pattern+matcher) |
+| ULID / NanoID generator | `pkg` | Easy | ⚪ Wanted | [Open issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+ULID+and+NanoID) |
+| Markdown parser | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Markdown+parser) |
+| Regular expressions (linear-time) | `pkg` | Hard | ⚪ Wanted | [Open issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Regex+engine) |
+
+---
+
+## Compression & Archives
+
+### Wanted
+
+| Item | Scope | Difficulty | Status | Claim / Discuss |
+| :--- | :---: | :---: | :---: | :--- |
+| `tar` archive reader & writer | `pkg` | Easy | ⚪ Wanted | [Open issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+tar+archive+package) |
+| `gzip` / `deflate` / `zlib` | `pkg` or `ffi` | Medium | ⚪ Wanted | [Open issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+gzip+%2F+deflate) |
+| `zip` archive reader & writer | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+zip+archive+package) |
+
+---
+
+## Source Generators
+
+### Available
+
+- **`std.gen`** `(std)` — SDK for third-party pure-Lin source generators registered via `[[generators]]` in `lin.toml`.
+- **`@Serialize`** `(std)` — Built-in reflection-free JSON `ToJson` / `FromJson` codegen.
+
+### Wanted
+
+| Item | Scope | Difficulty | Status | Claim / Discuss |
+| :--- | :---: | :---: | :---: | :--- |
+| Derive helpers (`@Debug`, `@Clone`, `@Builder`) | `gen` | Easy | ⚪ Wanted | [Open issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Derive+source+generators) |
+| Declarative CLI parser generator | `gen` | Medium | ⚪ Wanted | [Open issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+CLI+source+generator) |
+
+---
+
+## Showcase Projects
+
+- [Lin Arena](https://github.com/mogud/arena) ([Live Demo](https://mogud.github.io/arena/)) — Multiplayer space racer sharing one flight simulation across the browser WASM client and native Lin WebSocket server.
+- [Lin Synth](https://github.com/mogud/synth) ([Live Demo](https://mogud.github.io/synth/)) — Four-track synthesizer and step sequencer with a real-time audio engine shared across desktop and web.
+- [Pixel Studio](https://github.com/mogud/pixel) ([Live Demo](https://mogud.github.io/pixel/)) — Browser pixel art studio switching between WebAssembly and JavaScript builds of the same Lin source.
+- [Parcel Shift](https://github.com/mogud/lin-godot) — Godot 4 game driven by a native Lin GDExtension with generated bindings and runtime hot updates.
+- [Mosslight Defense](https://github.com/mogud/tower) — Native tower defense game that loads or rolls back `.lbc` hot-update patches mid-game.
+- [LinScope](https://github.com/mogud/scope) — Dual-channel oscilloscope firmware with fixed-point FFT and live waveform rendering on bare-metal RISC-V.
+- [RV32 Emulator](https://github.com/mogud/rv32) — RISC-V (`RV32IM`) emulator written in Lin with an ELF loader, UART, timer, and framebuffer.
+- [Star Typist](https://github.com/mogud/type) — Native Windows typing trainer with staged exercises, custom word lists, and live charts.
+
+---
+
+## How to Contribute
+
+1. **Pick or propose an item:** Browse the `Wanted` tables above or open a [Wanted Package issue](https://github.com/mogud/awesome-lin/issues/new?template=wanted_package.yml).
+2. **Claim it:** Comment on the issue with your repository link. Claims inactive for **14 days** without visible code/updates may be reopened so others can jump in.
+3. **Build & publish:** Write tests (`lin test`), test `lin publish --dry-run`, and publish to [`lin-index`](https://mogud.github.io/lin-index/).
+4. **Update the list:** Open a short PR moving the entry from `Wanted` to `Available` in `README.md` (and `README.zh-CN.md` if you'd like).
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on `std` vs. third-party packages and submission quality.
+
+## License
+
+Licensed under the [Apache License 2.0](LICENSE).
