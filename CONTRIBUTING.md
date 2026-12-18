@@ -6,9 +6,9 @@
 
 ## How to Add an Entry
 
-1. **Publish first (for packages):** If you are adding a reusable Lin library, publish it to [`lin-index`](https://linlang-dev.github.io/lin-index/) first using `lin publish --dry-run` and `lin publish`.
+1. **Publish first (for packages):** If you are adding a reusable Lin library, publish it to [`packages`](https://linlang-dev.github.io/packages/) first using `lin publish --dry-run` and `lin publish`.
 2. **Check quality basics:** Your project should have a clear README, a license, and passing tests (`lin test`) where applicable.
-3. **Keep entries concise:** Do not include version numbers or download counts (those live in `lin-index`). Format:
+3. **Keep entries concise:** Do not include version numbers or download counts (those live in `packages`). Format:
    ```markdown
    - [owner/name](https://github.com/owner/name) `(pkg)` — One-sentence description. `lin add owner/name`
    ```
@@ -22,15 +22,15 @@
 
 ### `std` vs. Third-Party Packages
 
-- **Third-party packages (`lin-index`)** are the default home for formats, protocol clients, database drivers, web routers, CLI helpers, and engine bindings.
+- **Third-party packages (`packages`)** are the default home for formats, protocol clients, database drivers, web routers, CLI helpers, and engine bindings.
 - **Compiler / runtime / `std` additions** belong in [`linlang-dev/lin`](https://github.com/linlang-dev/lin).
 
 ---
 
 ## 如何提交收录或认领
 
-1. **先发布包（若为可复用库）：** 请先通过 `lin publish --dry-run` 与 `lin publish` 将包收录到 [`lin-index`](https://linlang-dev.github.io/lin-index/)。
+1. **先发布包（若为可复用库）：** 请先通过 `lin publish --dry-run` 与 `lin publish` 将包收录到 [`packages`](https://linlang-dev.github.io/packages/)。
 2. **基本质量要求：** 仓库应包含清晰的 README、开源协议，并在适用时提供可通过 `lin test` 的测试。
-3. **保持条目精简：** 不要在清单中写版本号或下载量（这些以 `lin-index` 为准）。
+3. **保持条目精简：** 不要在清单中写版本号或下载量（这些以 `packages` 为准）。
 4. **提 PR 更新清单：** 编辑 `README.md`（建议同步更新 `README.zh-CN.md`）。如果补全了某个「缺失 / 求补全」项，请将其从缺失表移至「已有」并在 PR 中关联 `Closes #<issue>`。
 5. **认领规则：** 在对应 Issue 下留言并附上你的仓库链接即可认领；若 **14 天**内无可见代码或进展，可能会重新开放给其他贡献者。

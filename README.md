@@ -5,11 +5,11 @@
 A curated list of **Lin** packages, tools, showcase projects, and **missing ecosystem pieces** — combining a classic `awesome` directory with an industry-wide *Are We Ready Yet?* snapshot.
 
 [![Lin](https://img.shields.io/badge/Lin-linlang-dev%2Flin-007ACC?style=flat-square)](https://github.com/linlang-dev/lin)
-[![Package Index](https://img.shields.io/badge/Index-lin--index-2E8B57?style=flat-square)](https://linlang-dev.github.io/lin-index/)
+[![Package Index](https://img.shields.io/badge/Packages-linlang--dev%2Fpackages-2E8B57?style=flat-square)](https://linlang-dev.github.io/packages/)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](CONTRIBUTING.md)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square)](LICENSE)
 
-[**Website**](https://linlang-dev.github.io/lin/) · [**User Guide**](https://linlang-dev.github.io/lin/guide/) · [**API Docs**](https://linlang-dev.github.io/lin/docs/) · [**Package Index**](https://linlang-dev.github.io/lin-index/) · [**Wanted Issues**](https://github.com/lin-community/awesome-lin/issues)
+[**Website**](https://linlang-dev.github.io/lin/) · [**User Guide**](https://linlang-dev.github.io/lin/guide/) · [**API Docs**](https://linlang-dev.github.io/lin/docs/) · [**Package Index**](https://linlang-dev.github.io/packages/) · [**Wanted Issues**](https://github.com/lin-community/awesome-lin/issues)
 
 English | [简体中文](README.zh-CN.md)
 
@@ -17,8 +17,8 @@ English | [简体中文](README.zh-CN.md)
 
 ---
 
-> **How this differs from `lin-index`:**
-> [`lin-index`](https://linlang-dev.github.io/lin-index/) is the official, complete package registry and source of truth for versions (`lin search` / `lin add` / `lin publish`).
+> **How this differs from `packages`:**
+> [`packages`](https://linlang-dev.github.io/packages/) is the official, complete package registry and source of truth for versions (`lin search` / `lin add` / `lin publish`).
 > **This repository** is organized by **standard industry domains** to reflect Lin's full-stack ambition — showing both what exists today and what is **still missing** (including empty fields), so contributors can clearly see where to make an impact.
 
 ## Are We Ready Yet?
@@ -28,7 +28,7 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 | Industry Domain | Status | What Works Today | Key Missing Pieces |
 | :--- | :---: | :--- | :--- |
 | [**CLI & Developer Tools**](#cli--developer-tools) | 🟢 Usable | Standalone binaries, `std.cli`/`fs`/`path`/`json`/`log`, plus `ansi`, `dotenv`, `semver`, `uuid` | `toml`, `yaml`, `regex`, tables, progress bars, interactive prompts |
-| [**IDE, Editors & Toolchain**](#editors--tooling) | 🟢 Usable | Built-in `lin lsp`, `fmt`, `test`, `bench`, `doc`, `lin-index`, DWARF debugging, VS Code extension | `tree-sitter-lin`, Neovim / Zed / JetBrains plugins, `lin-pkg-template` |
+| [**IDE, Editors & Toolchain**](#editors--tooling) | 🟢 Usable | Built-in `lin lsp`, `fmt`, `test`, `bench`, `doc`, `packages`, DWARF debugging, VS Code extension | `tree-sitter-lin`, Neovim / Zed / JetBrains plugins, `lin-pkg-template` |
 | [**Web & Backend Services**](#web--backend-services) | 🟡 Early | `std.http`/`net`, M:N coroutines, IOCP/epoll/kqueue, zero-libc static Linux | **TLS/HTTPS**, HTTP router & middleware, WebSocket package, gRPC, GraphQL |
 | [**Web Frontend & WebAssembly**](#web-frontend--webassembly) | 🟡 Early | WASM32 & ES Module JS (`.mjs`) outputs (see `Lin Arena`, `Lin Synth`, `Pixel Studio`) | DOM / Web API bindings, TypeScript `.d.ts` generator, UI framework |
 | [**Games, Graphics & Audio**](#games-graphics--audio) | 🟡 Early | `--shared`/`--static`, zero-JIT `.lbc` hot updates, `std.ffi`, `std.gen` (see `Parcel Shift`, `Mosslight Defense`) | Reusable Godot 4 GDExtension SDK, SDL3/Raylib/GLFW, WebGPU/Vulkan, math, image/audio codecs |
@@ -44,7 +44,7 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 
 - **Readiness:** `🟢 Usable` (ready for practical projects) · `🟡 Early` (core capabilities or real demos work; key packages missing) · `🟠 Experimental` (compiler/FFI/primitives exist; high-level libraries missing) · `⚪ Not Started` (no ecosystem packages yet)
 - **Item Status:** `⚪ Wanted` (open to claim) · `🟡 WIP` (in progress) · `🔴 Blocked` (waiting on compiler/`std` capability)
-- **Scope:** `std` (built-in standard library) · `pkg` (third-party `lin-index` package) · `gen` (Source Generator plugin) · `ffi` (C/native binding) · `tool` (editor/CLI tool)
+- **Scope:** `std` (built-in standard library) · `pkg` (third-party `packages` package) · `gen` (Source Generator plugin) · `ffi` (C/native binding) · `tool` (editor/CLI tool)
 
 ---
 
@@ -77,7 +77,7 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 ## Official & Core
 
 - [linlang-dev/lin](https://github.com/linlang-dev/lin) — The self-hosted Lin compiler, runtime, `core` & `std` libraries, and CLI toolchain (22 targets, zero external linker).
-- [linlang-dev/lin-index](https://github.com/linlang-dev/lin-index) — Official static package index powering `lin search`, `lin info`, `lin add`, and `lin publish`.
+- [linlang-dev/packages](https://github.com/linlang-dev/packages) — Official static package index powering `lin search`, `lin info`, `lin add`, and `lin publish`.
 - **Standard Library (`std`)** — Built-in `alloc`, `cli`, `encoding`, `ffi`, `fs`, `gen`, `hash`, `hot`, `http`, `json`, `log`, `net`, `os`, `path`, `rand`, `runtime`, `strings`, `sync`, `testing`, `time`. ([API Docs](https://linlang-dev.github.io/lin/docs/))
 - **Zero-OS Core (`core`)** — Built-in `arch`, `atomic`, `bits`, `buf`, `embed`, `fmt`, `math`, `mem`, `mmio`, `sync` for `bare` and `@NoGC` code.
 
@@ -361,7 +361,7 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 
 1. **Pick or propose an item:** Browse the `Wanted` tables above or open a [Wanted Package issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml).
 2. **Claim it:** Comment on the issue with your repository link. Claims inactive for **14 days** without visible code/updates may be reopened so others can jump in.
-3. **Build & publish:** Write tests (`lin test`), test `lin publish --dry-run`, and publish to [`lin-index`](https://linlang-dev.github.io/lin-index/).
+3. **Build & publish:** Write tests (`lin test`), test `lin publish --dry-run`, and publish to [`packages`](https://linlang-dev.github.io/packages/).
 4. **Update the list:** Open a short PR moving the entry from `Wanted` to `Available` in `README.md` (and `README.zh-CN.md` if you'd like).
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on `std` vs. third-party packages and submission quality.

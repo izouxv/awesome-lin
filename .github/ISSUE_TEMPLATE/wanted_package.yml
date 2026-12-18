@@ -8,7 +8,7 @@ body:
     attributes:
       label: Scope
       options:
-        - "pkg (third-party lin-index package)"
+        - "pkg (third-party packages package)"
         - "ffi (C / native library binding)"
         - "gen (Source Generator plugin)"
         - "tool (editor / CLI / template)"
