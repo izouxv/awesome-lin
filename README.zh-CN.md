@@ -28,7 +28,7 @@
 | 行业领域 | 状态 | 当前可用 | 关键缺失 |
 | :--- | :---: | :--- | :--- |
 | [**CLI 与开发工具**](#cli-与开发工具) | 🟢 可用 | 单文件原生可执行文件、`std.cli`/`fs`/`path`/`json`/`log`、`ansi`、`table`、`progress`、`dotenv`、`toml`、`yaml`、`csv`、`glob`、`semver`、`uuid`、`ulid` | `regex`、交互式提示 / TUI |
-| [**编辑器与工具链**](#编辑器与工具链) | 🟢 可用 | 内置 `lin lsp`、`fmt`、`test`、`bench`、`doc`、`packages`、`derive`、`tree-sitter-lin`、DWARF 调试与 VS Code 插件 | `lin-pkg-template`、Neovim / Zed / JetBrains 插件 |
+| [**编辑器与工具链**](#编辑器与工具链) | 🟢 可用 | 内置 `lin lsp`、`fmt`、`test`、`bench`、`doc`、`packages`、`derive`、`tree-sitter-lin`、`lin-pkg-template`、DWARF 调试与 VS Code 插件 | Neovim / Zed / JetBrains 插件 |
 | [**Web 与后端服务**](#web-与后端服务) | 🟡 早期 | `std.http`/`net`、M:N 协程、IOCP/epoll/kqueue、零 libc 静态 Linux、`router`、`url`、`ws`、`jwt` | **TLS/HTTPS**、gRPC、GraphQL |
 | [**Web 前端与 WebAssembly**](#web-前端与-webassembly) | 🟡 早期 | WASM32 与 ES Module JS（`.mjs`）产物直出、`dts`（TS `.d.ts` 生成器）、在线案例（`Lin Arena`、`Lin Synth`、`Pixel Studio`） | DOM / Web API 绑定、UI 框架 |
 | [**游戏、图形与音频**](#游戏图形与音频) | 🟡 早期 | `--shared`/`--static`、零 JIT `.lbc` 热更、`std.ffi`、`std.gen`、`vecmath`、`draw2d`（见 `Parcel Shift`、`苔光防线`） | 可复用 Godot 4 GDExtension SDK、SDL3/Raylib/GLFW、WebGPU/Vulkan、图像/音频编解码 |
@@ -38,7 +38,7 @@
 | [**移动应用开发**](#移动应用开发) | 🟠 实验阶段 | 零 NDK/Xcode 直出 Android（16KB `.so`）、OHOS、iOS 与模拟器（`.a`/`.dylib`） | Kotlin / Swift / ArkTS 桥接生成器、移动端起始模板 |
 | [**桌面应用与 GUI**](#桌面应用与-gui) | 🟠 实验阶段 | 原生可执行文件与 C FFI 宿主互操作（见 `星际打字员`） | 跨平台 GUI 库、窗口/输入抽象、字体与 2D 渲染 |
 | [**数据、AI 与科学计算**](#数据ai-与科学计算) | 🟠 实验阶段 | `core.math`、`linalg`（向量/矩阵/张量、LU/QR/Cholesky/特征值）、`csv`、`std.json`、`std.rand` | DataFrame/Parquet、ONNX/llama.cpp 绑定、LLM HTTP 客户端、绘图可视化 |
-| [**数据库与存储**](#数据库与存储) | ⚪ 空白 | 原始 TCP 套接字（`std.net`）与 C FFI（`std.ffi`） | SQLite、Redis、PostgreSQL、MySQL、嵌入式 KV、S3 客户端、ORM / 查询构建器 |
+| [**数据库与存储**](#数据库与存储) | 🟡 早期 | `sqlite`（`std.ffi` 绑定，支持预处理语句与事务）、`redis`（RESP2/RESP3 客户端） | PostgreSQL、MySQL、嵌入式 KV、S3 客户端、ORM / 查询构建器 |
 
 **图例**
 
@@ -108,12 +108,12 @@
 - **`lin lsp` 与 VS Code 插件** `(tool)` — 内置语言服务器（跳转定义、引用、重命名、补全、`@When` 灰显）与 `.vsix` 插件，随 [Lin Releases](https://github.com/linlang-dev/lin/releases/latest) 发布。
 - **`lin fmt` / `lin test` / `lin bench` / `lin doc`** `(tool)` — 格式化、并行缓存测试运行器、基准测试与离线 HTML/Markdown API 文档生成。
 - [lin-community/tree-sitter-lin](https://github.com/lin-community/tree-sitter-lin) `(tool)` — Tree-sitter 语法定义与编辑器查询文件（`highlights`、`folds`、`indents`、`locals`、`tags`），已 100% 通过编译器与标准库源码解析验证。
+- [lin-community/lin-pkg-template](https://github.com/lin-community/lin-pkg-template) `(tool)` — 用于创建、测试与发布 Lin 社区包的官方 GitHub 模板仓库。
 
 ### 缺失 / 求补全
 
 | 项目 | 归属 | 难度 | 状态 | 认领 / 讨论 |
 | :--- | :---: | :---: | :---: | :--- |
-| 包起始模板仓（`lin-pkg-template`） | `tool` | 简单 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+lin-pkg-template) |
 | Neovim 插件 / LSP 配置 | `tool` | 简单 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Neovim+plugin) |
 | Zed 扩展 | `tool` | 简单 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Zed+extension) |
 | JetBrains IDE 插件 | `tool` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+JetBrains+plugin) |
@@ -141,12 +141,15 @@
 
 ## 数据库与存储
 
+### 已有
+
+- [lin-community/sqlite](https://github.com/lin-community/sqlite) `(ffi)` — 基于 `std.ffi` 动态加载的 SQLite3 绑定库，支持预处理语句、类型化绑定与事务。`lin add lin-community/sqlite`
+- [lin-community/redis](https://github.com/lin-community/redis) `(pkg)` — 基于 `std.net` 的纯 Lin RESP2/RESP3 Redis 客户端库，支持流式编解码与常用命令封装。`lin add lin-community/redis`
+
 ### 缺失 / 求补全
 
 | 项目 | 归属 | 难度 | 状态 | 认领 / 讨论 |
 | :--- | :---: | :---: | :---: | :--- |
-| SQLite 绑定 | `ffi` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+SQLite+binding) |
-| Redis 客户端（RESP2/RESP3） | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Redis+client) |
 | PostgreSQL 客户端 | `pkg` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+PostgreSQL+client) |
 | MySQL 客户端 | `pkg` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+MySQL+client) |
 | S3 兼容对象存储客户端 | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+S3+client) |
@@ -328,12 +331,13 @@
 
 - [lin-community/tar](https://github.com/lin-community/tar) `(pkg)` — 纯 Lin 实现的 POSIX ustar 兼容 tar 归档读写、长路径扩展与安全目录解压库。`lin add lin-community/tar`
 - [lin-community/gzip](https://github.com/lin-community/gzip) `(pkg)` — 纯 Lin 实现的 RFC 1951 DEFLATE、RFC 1950 zlib 与 RFC 1952 gzip 压缩与解压缩库。`lin add lin-community/gzip`
+- [lin-community/zip](https://github.com/lin-community/zip) `(pkg)` — 纯 Lin 实现的 ZIP 归档读写库，支持 Store 与 Deflate 压缩。`lin add lin-community/zip`
 
 ### 缺失 / 求补全
 
 | 项目 | 归属 | 难度 | 状态 | 认领 / 讨论 |
 | :--- | :---: | :---: | :---: | :--- |
-| `zip` 归档读写 | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+zip+archive+package) |
+| `zstd` / `lz4` 压缩 | `pkg` 或 `ffi` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+zstd+%2F+lz4+compression) |
 
 ---
 

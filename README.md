@@ -28,7 +28,7 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 | Industry Domain | Status | What Works Today | Key Missing Pieces |
 | :--- | :---: | :--- | :--- |
 | [**CLI & Developer Tools**](#cli--developer-tools) | 🟢 Usable | Standalone binaries, `std.cli`/`fs`/`path`/`json`/`log`, `ansi`, `table`, `progress`, `dotenv`, `toml`, `yaml`, `csv`, `glob`, `semver`, `uuid`, `ulid` | `regex`, interactive prompts / TUI |
-| [**IDE, Editors & Toolchain**](#editors--tooling) | 🟢 Usable | Built-in `lin lsp`, `fmt`, `test`, `bench`, `doc`, `packages`, `derive`, `tree-sitter-lin`, DWARF debugging, VS Code extension | `lin-pkg-template`, Neovim / Zed / JetBrains plugins |
+| [**IDE, Editors & Toolchain**](#editors--tooling) | 🟢 Usable | Built-in `lin lsp`, `fmt`, `test`, `bench`, `doc`, `packages`, `derive`, `tree-sitter-lin`, `lin-pkg-template`, DWARF debugging, VS Code extension | Neovim / Zed / JetBrains plugins |
 | [**Web & Backend Services**](#web--backend-services) | 🟡 Early | `std.http`/`net`, M:N coroutines, IOCP/epoll/kqueue, zero-libc static Linux, `router`, `url`, `ws`, `jwt` | **TLS/HTTPS**, gRPC, GraphQL |
 | [**Web Frontend & WebAssembly**](#web-frontend--webassembly) | 🟡 Early | WASM32 & ES Module JS (`.mjs`) outputs, `dts` (TypeScript `.d.ts` generator), live demos (`Lin Arena`, `Lin Synth`, `Pixel Studio`) | DOM / Web API bindings, UI framework |
 | [**Games, Graphics & Audio**](#games-graphics--audio) | 🟡 Early | `--shared`/`--static`, zero-JIT `.lbc` hot updates, `std.ffi`, `std.gen`, `vecmath`, `draw2d` (see `Parcel Shift`, `Mosslight Defense`) | Reusable Godot 4 GDExtension SDK, SDL3/Raylib/GLFW, WebGPU/Vulkan, image/audio codecs |
@@ -38,7 +38,7 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 | [**Mobile Development**](#mobile-development) | 🟠 Experimental | Zero-NDK/Xcode compilation to Android (16KB `.so`), OHOS, iOS & Simulator (`.a`/`.dylib`) | Kotlin / Swift / ArkTS bridge generators, mobile starter templates |
 | [**Desktop & GUI**](#desktop--gui) | 🟠 Experimental | Native executables and C FFI host interop (see `Star Typist`) | Cross-platform GUI library, window/input abstraction, font & 2D rendering |
 | [**Data, AI & Scientific**](#data-ai--scientific-computing) | 🟠 Experimental | `core.math`, `linalg` (Vector/Matrix/Tensor, LU/QR/Cholesky/eigen), `csv`, `std.json`, `std.rand` | DataFrame/Parquet, ONNX/llama.cpp bindings, LLM HTTP client, plotting |
-| [**Databases & Storage**](#databases--storage) | ⚪ Not Started | Raw TCP sockets (`std.net`) and C FFI (`std.ffi`) | SQLite, Redis, PostgreSQL, MySQL, embedded KV, S3 client, ORM / query builder |
+| [**Databases & Storage**](#databases--storage) | 🟡 Early | `sqlite` (FFI bindings with prepared statements & transactions), `redis` (RESP2/RESP3 client) | PostgreSQL, MySQL, embedded KV, S3 client, ORM / query builder |
 
 **Legend**
 
@@ -108,12 +108,12 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 - **`lin lsp` & VS Code Extension** `(tool)` — Built-in language server (go-to-definition, references, rename, completion, `@When` dimming) and `.vsix` extension shipped in [Lin Releases](https://github.com/linlang-dev/lin/releases/latest).
 - **`lin fmt` / `lin test` / `lin bench` / `lin doc`** `(tool)` — Formatter, parallel cached test runner, benchmark suite, and offline HTML/Markdown API doc generator.
 - [lin-community/tree-sitter-lin](https://github.com/lin-community/tree-sitter-lin) `(tool)` — Tree-sitter grammar and editor queries (`highlights`, `folds`, `indents`, `locals`, `tags`) verified against 100% of the Lin compiler and stdlib.
+- [lin-community/lin-pkg-template](https://github.com/lin-community/lin-pkg-template) `(tool)` — Official GitHub template repository for creating, testing, and publishing Lin community packages.
 
 ### Wanted
 
 | Item | Scope | Difficulty | Status | Claim / Discuss |
 | :--- | :---: | :---: | :---: | :--- |
-| Package starter template (`lin-pkg-template`) | `tool` | Easy | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+lin-pkg-template) |
 | Neovim plugin / LSP config | `tool` | Easy | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Neovim+plugin) |
 | Zed extension | `tool` | Easy | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Zed+extension) |
 | JetBrains IDE plugin | `tool` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+JetBrains+plugin) |
@@ -141,12 +141,15 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 
 ## Databases & Storage
 
+### Available
+
+- [lin-community/sqlite](https://github.com/lin-community/sqlite) `(ffi)` — SQLite3 FFI bindings via `std.ffi` dynamic loading with prepared statements, typed bindings, and transactions. `lin add lin-community/sqlite`
+- [lin-community/redis](https://github.com/lin-community/redis) `(pkg)` — Pure-Lin RESP2/RESP3 Redis client library built on `std.net` with streaming codec and command wrappers. `lin add lin-community/redis`
+
 ### Wanted
 
 | Item | Scope | Difficulty | Status | Claim / Discuss |
 | :--- | :---: | :---: | :---: | :--- |
-| SQLite binding | `ffi` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+SQLite+binding) |
-| Redis client (RESP2/RESP3) | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Redis+client) |
 | PostgreSQL client | `pkg` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+PostgreSQL+client) |
 | MySQL client | `pkg` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+MySQL+client) |
 | S3-compatible object storage client | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+S3+client) |
@@ -328,12 +331,13 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 
 - [lin-community/tar](https://github.com/lin-community/tar) `(pkg)` — Pure-Lin POSIX ustar and GNU/PAX-compatible tar archive reader, writer, and safe filesystem extractor. `lin add lin-community/tar`
 - [lin-community/gzip](https://github.com/lin-community/gzip) `(pkg)` — Pure-Lin RFC 1951 DEFLATE, RFC 1950 zlib, and RFC 1952 gzip compression and decompression library. `lin add lin-community/gzip`
+- [lin-community/zip](https://github.com/lin-community/zip) `(pkg)` — Pure-Lin ZIP archive reader and writer with Store and Deflate support. `lin add lin-community/zip`
 
 ### Wanted
 
 | Item | Scope | Difficulty | Status | Claim / Discuss |
 | :--- | :---: | :---: | :---: | :--- |
-| `zip` archive reader & writer | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+zip+archive+package) |
+| `zstd` / `lz4` compression | `pkg` or `ffi` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+zstd+%2F+lz4+compression) |
 
 ---
 
