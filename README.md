@@ -134,7 +134,7 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 
 | Item | Scope | Difficulty | Status | Claim / Discuss |
 | :--- | :---: | :---: | :---: | :--- |
-| TLS 1.3 / HTTPS | `pkg` or `ffi` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+TLS+1.3+%2F+HTTPS) |
+| TLS 1.3 / HTTPS | `pkg` or `ffi` | Hard | 🟡 WIP | [izouxv/lin-tls](https://github.com/izouxv/lin-tls) · [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+TLS+1.3+%2F+HTTPS) |
 | gRPC / HTTP/2 | `pkg` + `gen` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+gRPC+package) |
 
 ---
