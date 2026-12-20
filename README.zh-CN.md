@@ -28,10 +28,10 @@
 | 行业领域 | 状态 | 当前可用 | 关键缺失 |
 | :--- | :---: | :--- | :--- |
 | [**CLI 与开发工具**](#cli-与开发工具) | 🟢 可用 | 单文件原生可执行文件、`std.cli`/`fs`/`path`/`json`/`log`、`cli-gen`、`ansi`、`table`、`progress`、`dotenv`、`toml`、`yaml`、`csv`、`glob`、`regex`、`semver`、`uuid`、`ulid` | 交互式提示 / TUI |
-| [**编辑器与工具链**](#编辑器与工具链) | 🟢 可用 | 内置 `lin lsp`、`fmt`、`test`、`bench`、`doc`、`packages`、`derive`、`tree-sitter-lin`、`lin-pkg-template`、DWARF 调试与 VS Code 插件 | Neovim / Zed / JetBrains 插件 |
+| [**编辑器与工具链**](#编辑器与工具链) | 🟢 可用 | 内置 `lin lsp`、`fmt`、`test`、`bench`、`doc`、`packages`、`derive`、`bindgen`、`tree-sitter-lin`、`lin-pkg-template`、DWARF 调试与 VS Code 插件 | Neovim / Zed / JetBrains 插件 |
 | [**Web 与后端服务**](#web-与后端服务) | 🟡 早期 | `std.http`/`net`、M:N 协程、IOCP/epoll/kqueue、零 libc 静态 Linux、`router`、`url`、`ws`、`jwt` | **TLS/HTTPS**、gRPC、GraphQL |
 | [**Web 前端与 WebAssembly**](#web-前端与-webassembly) | 🟡 早期 | WASM32 与 ES Module JS（`.mjs`）产物直出、`dts`（TS `.d.ts` 生成器）、在线案例（`Lin Arena`、`Lin Synth`、`Pixel Studio`） | DOM / Web API 绑定、UI 框架 |
-| [**游戏、图形与音频**](#游戏图形与音频) | 🟡 早期 | `--shared`/`--static`、零 JIT `.lbc` 热更、`std.ffi`、`std.gen`、`vecmath`、`draw2d`、`png`（见 `Parcel Shift`、`苔光防线`） | 可复用 Godot 4 GDExtension SDK、SDL3/Raylib/GLFW、WebGPU/Vulkan、JPEG/音频编解码 |
+| [**游戏、图形与音频**](#游戏图形与音频) | 🟡 早期 | `--shared`/`--static`、零 JIT `.lbc` 热更、`std.ffi`、`std.gen`、`vecmath`、`draw2d`、`png`、`raylib`、`sdl3`（见 `Parcel Shift`、`苔光防线`） | 可复用 Godot 4 GDExtension SDK、WebGPU/Vulkan、JPEG/音频编解码 |
 | [**嵌入式、物联网与裸机**](#嵌入式物联网与裸机) | 🟡 早期 | `bare` 模式、`core.*`、RV32/64 与 Cortex-M `.elf`/`.bin`/`.hex`/`.uf2` 固件直出、`draw2d`（`@NoGC`）、`mqtt`（见 `LinScope`） | MCU / 开发板 HAL 驱动、RTOS 绑定、CoAP / BLE / 传感器库 |
 | [**安全与密码学**](#安全与密码学) | 🟡 早期 | `std.hash`（CRC32、FNV-1a、SHA-256）、`hmac`（SHA-384/512、HMAC、HKDF）、`jwt`（HS256/384/512）、`argon2`（Argon2id/i/d） | AES-GCM/ChaCha20/Ed25519、TLS/X.509、OAuth2 |
 | [**云原生与分布式系统**](#云原生与分布式系统) | 🟡 早期 | 零 libc `FROM scratch` Linux 单文件、M:N 并发、`std.log`、`prometheus` 指标导出器、`nats` 客户端 | Kafka/RabbitMQ、OpenTelemetry、服务发现 |
@@ -109,6 +109,7 @@
 - **`lin fmt` / `lin test` / `lin bench` / `lin doc`** `(tool)` — 格式化、并行缓存测试运行器、基准测试与离线 HTML/Markdown API 文档生成。
 - [lin-community/tree-sitter-lin](https://github.com/lin-community/tree-sitter-lin) `(tool)` — Tree-sitter 语法定义与编辑器查询文件（`highlights`、`folds`、`indents`、`locals`、`tags`），已 100% 通过编译器与标准库源码解析验证。
 - [lin-community/lin-pkg-template](https://github.com/lin-community/lin-pkg-template) `(tool)` — 用于创建、测试与发布 Lin 社区包的官方 GitHub 模板仓库。
+- [lin-community/bindgen](https://github.com/lin-community/bindgen) `(tool)` — 纯 Lin 实现的 C 头文件到 `std.ffi` 绑定生成器，支持内置 C 解析器与 Clang AST JSON 双前端及静态 `@Extern` / 动态 `CFunc` 双输出模式。`lin add lin-community/bindgen`
 
 ### 缺失 / 求补全
 
@@ -134,7 +135,7 @@
 
 | 项目 | 归属 | 难度 | 状态 | 认领 / 讨论 |
 | :--- | :---: | :---: | :---: | :--- |
-| TLS 1.3 / HTTPS | `pkg` 或 `ffi` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+TLS+1.3+%2F+HTTPS) |
+| TLS 1.3 / HTTPS | `pkg` 或 `ffi` | 困难 | 🟡 开发中 | [izouxv/lin-tls](https://github.com/izouxv/lin-tls) · [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+TLS+1.3+%2F+HTTPS) |
 | gRPC / HTTP/2 | `pkg` + `gen` | 困难 | 🟡 开发中 | [izouxv/lin-grpc](https://github.com/izouxv/lin-grpc) · [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+gRPC+package) |
 
 ---
@@ -224,6 +225,8 @@
 - **`std.ffi`** `(std)` — C ABI 互操作、`@Extern`、`@Export`、`@ReprC` 与 `GcHandle`。
 - [lin-community/vecmath](https://github.com/lin-community/vecmath) `(pkg)` — 纯 Lin 实现的 2D/3D/4D 向量、3x3/4x4 变换矩阵、四元数与包围盒几何数学库。`lin add lin-community/vecmath`
 - [lin-community/png](https://github.com/lin-community/png) `(pkg)` — 纯 Lin 实现的 PNG 图像编解码库，支持常见 8 位色彩类型与全部 5 种扫描行滤波器。`lin add lin-community/png`
+- [lin-community/raylib](https://github.com/lin-community/raylib) `(ffi)` — 基于 `std.ffi` 动态加载的 Raylib 5 绑定与惯用 2D/3D 图形、输入及音频封装库。`lin add lin-community/raylib`
+- [lin-community/sdl3](https://github.com/lin-community/sdl3) `(ffi)` — 基于 `std.ffi` 动态加载的 SDL3 核心绑定与惯用封装，覆盖窗口、事件、2D 渲染、音频与定时器。`lin add lin-community/sdl3`
 - [mogud/lin-godot](https://github.com/mogud/lin-godot) — Parcel Shift 实战案例，演示 Godot 4 GDExtension 绑定、代码生成与运行时热更。
 
 ### 缺失 / 求补全
@@ -232,7 +235,6 @@
 | :--- | :---: | :---: | :---: | :--- |
 | JPEG / WebP 图像编解码 | `pkg` 或 `ffi` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Image+codec) |
 | 音频播放 / DSP 绑定（如 miniaudio） | `ffi` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Audio+bindings) |
-| SDL3 / Raylib / GLFW 绑定 | `ffi` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+SDL3+%2F+Raylib+bindings) |
 | WebGPU / Vulkan / OpenGL 绑定 | `ffi` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+WebGPU+%2F+Vulkan+bindings) |
 | 可复用 Godot 4 GDExtension SDK | `pkg` + `gen` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Godot+4+GDExtension+SDK) |
 
@@ -330,12 +332,7 @@
 - [lin-community/gzip](https://github.com/lin-community/gzip) `(pkg)` — 纯 Lin 实现的 RFC 1951 DEFLATE、RFC 1950 zlib 与 RFC 1952 gzip 压缩与解压缩库。`lin add lin-community/gzip`
 - [lin-community/zip](https://github.com/lin-community/zip) `(pkg)` — 纯 Lin 实现的 ZIP 归档读写库，支持 Store 与 Deflate 压缩。`lin add lin-community/zip`
 - [lin-community/lz4](https://github.com/lin-community/lz4) `(pkg)` — 纯 Lin 零依赖 LZ4 块与帧压缩解压库（内置 xxHash32 校验）。`lin add lin-community/lz4`
-
-### 缺失 / 求补全
-
-| 项目 | 归属 | 难度 | 状态 | 认领 / 讨论 |
-| :--- | :---: | :---: | :---: | :--- |
-| `zstd` 压缩 | `pkg` 或 `ffi` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+zstd+compression) |
+- [lin-community/zstd](https://github.com/lin-community/zstd) `(ffi)` — 基于动态加载的 Zstandard（`libzstd`）绑定与惯用压缩/解压封装库。`lin add lin-community/zstd`
 
 ---
 

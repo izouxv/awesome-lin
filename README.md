@@ -28,10 +28,10 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 | Industry Domain | Status | What Works Today | Key Missing Pieces |
 | :--- | :---: | :--- | :--- |
 | [**CLI & Developer Tools**](#cli--developer-tools) | 🟢 Usable | Standalone binaries, `std.cli`/`fs`/`path`/`json`/`log`, `cli-gen`, `ansi`, `table`, `progress`, `dotenv`, `toml`, `yaml`, `csv`, `glob`, `regex`, `semver`, `uuid`, `ulid` | Interactive prompts / TUI |
-| [**IDE, Editors & Toolchain**](#editors--tooling) | 🟢 Usable | Built-in `lin lsp`, `fmt`, `test`, `bench`, `doc`, `packages`, `derive`, `tree-sitter-lin`, `lin-pkg-template`, DWARF debugging, VS Code extension | Neovim / Zed / JetBrains plugins |
+| [**IDE, Editors & Toolchain**](#editors--tooling) | 🟢 Usable | Built-in `lin lsp`, `fmt`, `test`, `bench`, `doc`, `packages`, `derive`, `bindgen`, `tree-sitter-lin`, `lin-pkg-template`, DWARF debugging, VS Code extension | Neovim / Zed / JetBrains plugins |
 | [**Web & Backend Services**](#web--backend-services) | 🟡 Early | `std.http`/`net`, M:N coroutines, IOCP/epoll/kqueue, zero-libc static Linux, `router`, `url`, `ws`, `jwt` | **TLS/HTTPS**, gRPC, GraphQL |
 | [**Web Frontend & WebAssembly**](#web-frontend--webassembly) | 🟡 Early | WASM32 & ES Module JS (`.mjs`) outputs, `dts` (TypeScript `.d.ts` generator), live demos (`Lin Arena`, `Lin Synth`, `Pixel Studio`) | DOM / Web API bindings, UI framework |
-| [**Games, Graphics & Audio**](#games-graphics--audio) | 🟡 Early | `--shared`/`--static`, zero-JIT `.lbc` hot updates, `std.ffi`, `std.gen`, `vecmath`, `draw2d`, `png` (see `Parcel Shift`, `Mosslight Defense`) | Reusable Godot 4 GDExtension SDK, SDL3/Raylib/GLFW, WebGPU/Vulkan, JPEG/audio codecs |
+| [**Games, Graphics & Audio**](#games-graphics--audio) | 🟡 Early | `--shared`/`--static`, zero-JIT `.lbc` hot updates, `std.ffi`, `std.gen`, `vecmath`, `draw2d`, `png`, `raylib`, `sdl3` (see `Parcel Shift`, `Mosslight Defense`) | Reusable Godot 4 GDExtension SDK, WebGPU/Vulkan, JPEG/audio codecs |
 | [**Embedded, IoT & Bare-Metal**](#embedded-iot--bare-metal) | 🟡 Early | `bare` mode, `core.*`, RV32/64 & Cortex-M `.elf`/`.bin`/`.hex`/`.uf2` firmware, `draw2d` (`@NoGC`), `mqtt` (see `LinScope`) | MCU / board HAL drivers, RTOS bindings, CoAP / BLE / sensor libraries |
 | [**Security & Cryptography**](#security--cryptography) | 🟡 Early | `std.hash` (CRC32, FNV-1a, SHA-256), `hmac` (SHA-384/512, HMAC, HKDF), `jwt` (HS256/384/512), `argon2` (Argon2id/i/d) | AES-GCM/ChaCha20/Ed25519, TLS/X.509, OAuth2 |
 | [**Cloud Native & Distributed**](#cloud-native--distributed-systems) | 🟡 Early | Zero-libc `FROM scratch` Linux binaries, M:N concurrency, `std.log`, `prometheus` metrics exporter, `nats` client | Kafka/RabbitMQ, OpenTelemetry, service discovery |
@@ -109,6 +109,7 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 - **`lin fmt` / `lin test` / `lin bench` / `lin doc`** `(tool)` — Formatter, parallel cached test runner, benchmark suite, and offline HTML/Markdown API doc generator.
 - [lin-community/tree-sitter-lin](https://github.com/lin-community/tree-sitter-lin) `(tool)` — Tree-sitter grammar and editor queries (`highlights`, `folds`, `indents`, `locals`, `tags`) verified against 100% of the Lin compiler and stdlib.
 - [lin-community/lin-pkg-template](https://github.com/lin-community/lin-pkg-template) `(tool)` — Official GitHub template repository for creating, testing, and publishing Lin community packages.
+- [lin-community/bindgen](https://github.com/lin-community/bindgen) `(tool)` — Pure-Lin C header to `std.ffi` binding generator supporting static `@Extern` and dynamic `CFunc` modes via built-in C parser or Clang AST JSON. `lin add lin-community/bindgen`
 
 ### Wanted
 
@@ -134,7 +135,7 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 
 | Item | Scope | Difficulty | Status | Claim / Discuss |
 | :--- | :---: | :---: | :---: | :--- |
-| TLS 1.3 / HTTPS | `pkg` or `ffi` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+TLS+1.3+%2F+HTTPS) |
+| TLS 1.3 / HTTPS | `pkg` or `ffi` | Hard | 🟡 WIP | [izouxv/lin-tls](https://github.com/izouxv/lin-tls) · [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+TLS+1.3+%2F+HTTPS) |
 | gRPC / HTTP/2 | `pkg` + `gen` | Hard | 🟡 WIP | [izouxv/lin-grpc](https://github.com/izouxv/lin-grpc) · [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+gRPC+package) |
 
 ---
@@ -224,6 +225,8 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 - **`std.ffi`** `(std)` — C ABI interop, `@Extern`, `@Export`, `@ReprC`, and `GcHandle` for embedding Lin in external hosts.
 - [lin-community/vecmath](https://github.com/lin-community/vecmath) `(pkg)` — Pure-Lin 2D/3D/4D vectors, 3x3 and 4x4 transformation matrices, quaternions, and AABB geometry math. `lin add lin-community/vecmath`
 - [lin-community/png](https://github.com/lin-community/png) `(pkg)` — Pure-Lin PNG image encoder and decoder supporting 8-bit color types and all 5 filters. `lin add lin-community/png`
+- [lin-community/raylib](https://github.com/lin-community/raylib) `(ffi)` — Raylib 5 dynamic FFI bindings and idiomatic 2D/3D graphics, input, and audio wrapper for Lin. `lin add lin-community/raylib`
+- [lin-community/sdl3](https://github.com/lin-community/sdl3) `(ffi)` — SDL3 core C API dynamic FFI bindings and idiomatic Lin wrappers for windowing, events, 2D rendering, audio, and timers. `lin add lin-community/sdl3`
 - [mogud/lin-godot](https://github.com/mogud/lin-godot) — Parcel Shift showcase demonstrating Godot 4 GDExtension bindings, codegen, and hot updates.
 
 ### Wanted
@@ -232,7 +235,6 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 | :--- | :---: | :---: | :---: | :--- |
 | JPEG / WebP image codec | `pkg` or `ffi` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Image+codec) |
 | Audio playback / DSP bindings (miniaudio, etc.) | `ffi` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Audio+bindings) |
-| SDL3 / Raylib / GLFW bindings | `ffi` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+SDL3+%2F+Raylib+bindings) |
 | WebGPU / Vulkan / OpenGL bindings | `ffi` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+WebGPU+%2F+Vulkan+bindings) |
 | Reusable Godot 4 GDExtension SDK | `pkg` + `gen` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Godot+4+GDExtension+SDK) |
 
@@ -330,12 +332,7 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 - [lin-community/gzip](https://github.com/lin-community/gzip) `(pkg)` — Pure-Lin RFC 1951 DEFLATE, RFC 1950 zlib, and RFC 1952 gzip compression and decompression library. `lin add lin-community/gzip`
 - [lin-community/zip](https://github.com/lin-community/zip) `(pkg)` — Pure-Lin ZIP archive reader and writer with Store and Deflate support. `lin add lin-community/zip`
 - [lin-community/lz4](https://github.com/lin-community/lz4) `(pkg)` — Pure-Lin, zero-dependency LZ4 block and frame compression library with xxHash32. `lin add lin-community/lz4`
-
-### Wanted
-
-| Item | Scope | Difficulty | Status | Claim / Discuss |
-| :--- | :---: | :---: | :---: | :--- |
-| `zstd` compression | `pkg` or `ffi` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+zstd+compression) |
+- [lin-community/zstd](https://github.com/lin-community/zstd) `(ffi)` — Zstandard (`libzstd`) FFI bindings and idiomatic compression/decompression wrapper for Lin via dynamic loading. `lin add lin-community/zstd`
 
 ---
 
