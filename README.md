@@ -27,14 +27,14 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 
 | Industry Domain | Status | What Works Today | Key Missing Pieces |
 | :--- | :---: | :--- | :--- |
-| [**CLI & Developer Tools**](#cli--developer-tools) | 🟢 Usable | Standalone binaries, `std.cli`/`fs`/`path`/`json`/`log`, `ansi`, `table`, `progress`, `dotenv`, `toml`, `yaml`, `csv`, `glob`, `semver`, `uuid`, `ulid` | `regex`, interactive prompts / TUI |
+| [**CLI & Developer Tools**](#cli--developer-tools) | 🟢 Usable | Standalone binaries, `std.cli`/`fs`/`path`/`json`/`log`, `cli-gen`, `ansi`, `table`, `progress`, `dotenv`, `toml`, `yaml`, `csv`, `glob`, `regex`, `semver`, `uuid`, `ulid` | Interactive prompts / TUI |
 | [**IDE, Editors & Toolchain**](#editors--tooling) | 🟢 Usable | Built-in `lin lsp`, `fmt`, `test`, `bench`, `doc`, `packages`, `derive`, `tree-sitter-lin`, `lin-pkg-template`, DWARF debugging, VS Code extension | Neovim / Zed / JetBrains plugins |
 | [**Web & Backend Services**](#web--backend-services) | 🟡 Early | `std.http`/`net`, M:N coroutines, IOCP/epoll/kqueue, zero-libc static Linux, `router`, `url`, `ws`, `jwt` | **TLS/HTTPS**, gRPC, GraphQL |
 | [**Web Frontend & WebAssembly**](#web-frontend--webassembly) | 🟡 Early | WASM32 & ES Module JS (`.mjs`) outputs, `dts` (TypeScript `.d.ts` generator), live demos (`Lin Arena`, `Lin Synth`, `Pixel Studio`) | DOM / Web API bindings, UI framework |
-| [**Games, Graphics & Audio**](#games-graphics--audio) | 🟡 Early | `--shared`/`--static`, zero-JIT `.lbc` hot updates, `std.ffi`, `std.gen`, `vecmath`, `draw2d` (see `Parcel Shift`, `Mosslight Defense`) | Reusable Godot 4 GDExtension SDK, SDL3/Raylib/GLFW, WebGPU/Vulkan, image/audio codecs |
-| [**Embedded, IoT & Bare-Metal**](#embedded-iot--bare-metal) | 🟡 Early | `bare` mode, `core.*`, RV32/64 & Cortex-M `.elf`/`.bin`/`.hex`/`.uf2` firmware, `draw2d` (`@NoGC`) (see `LinScope`) | MCU / board HAL drivers, RTOS bindings, MQTT / BLE / sensor libraries |
-| [**Security & Cryptography**](#security--cryptography) | 🟡 Early | `std.hash` (CRC32, FNV-1a, SHA-256), `hmac` (SHA-384/512, HMAC, HKDF), `jwt` (HS256/384/512) | AES-GCM/ChaCha20/Ed25519, TLS/X.509, OAuth2, Argon2/bcrypt |
-| [**Cloud Native & Distributed**](#cloud-native--distributed-systems) | 🟠 Experimental | Zero-libc `FROM scratch` Linux binaries, M:N concurrency, `std.log`, `prometheus` metrics exporter | Message queues (NATS/Kafka/RabbitMQ), OpenTelemetry, service discovery |
+| [**Games, Graphics & Audio**](#games-graphics--audio) | 🟡 Early | `--shared`/`--static`, zero-JIT `.lbc` hot updates, `std.ffi`, `std.gen`, `vecmath`, `draw2d`, `png` (see `Parcel Shift`, `Mosslight Defense`) | Reusable Godot 4 GDExtension SDK, SDL3/Raylib/GLFW, WebGPU/Vulkan, JPEG/audio codecs |
+| [**Embedded, IoT & Bare-Metal**](#embedded-iot--bare-metal) | 🟡 Early | `bare` mode, `core.*`, RV32/64 & Cortex-M `.elf`/`.bin`/`.hex`/`.uf2` firmware, `draw2d` (`@NoGC`), `mqtt` (see `LinScope`) | MCU / board HAL drivers, RTOS bindings, CoAP / BLE / sensor libraries |
+| [**Security & Cryptography**](#security--cryptography) | 🟡 Early | `std.hash` (CRC32, FNV-1a, SHA-256), `hmac` (SHA-384/512, HMAC, HKDF), `jwt` (HS256/384/512), `argon2` (Argon2id/i/d) | AES-GCM/ChaCha20/Ed25519, TLS/X.509, OAuth2 |
+| [**Cloud Native & Distributed**](#cloud-native--distributed-systems) | 🟡 Early | Zero-libc `FROM scratch` Linux binaries, M:N concurrency, `std.log`, `prometheus` metrics exporter, `nats` client | Kafka/RabbitMQ, OpenTelemetry, service discovery |
 | [**Mobile Development**](#mobile-development) | 🟠 Experimental | Zero-NDK/Xcode compilation to Android (16KB `.so`), OHOS, iOS & Simulator (`.a`/`.dylib`) | Kotlin / Swift / ArkTS bridge generators, mobile starter templates |
 | [**Desktop & GUI**](#desktop--gui) | 🟠 Experimental | Native executables and C FFI host interop (see `Star Typist`) | Cross-platform GUI library, window/input abstraction, font & 2D rendering |
 | [**Data, AI & Scientific**](#data-ai--scientific-computing) | 🟠 Experimental | `core.math`, `linalg` (Vector/Matrix/Tensor, LU/QR/Cholesky/eigen), `csv`, `std.json`, `std.rand` | DataFrame/Parquet, ONNX/llama.cpp bindings, LLM HTTP client, plotting |
@@ -161,12 +161,12 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 ### Available
 
 - [lin-community/prometheus](https://github.com/lin-community/prometheus) `(pkg)` — Zero-dependency Prometheus text exposition format metrics (`Counter`, `Gauge`, `Histogram`, `Summary`) and `std.http` exporter. `lin add lin-community/prometheus`
+- [lin-community/nats](https://github.com/lin-community/nats) `(pkg)` — Pure-Lin NATS text protocol client library built on `std.net` with decoupled streaming codec and header support. `lin add lin-community/nats`
 
 ### Wanted
 
 | Item | Scope | Difficulty | Status | Claim / Discuss |
 | :--- | :---: | :---: | :---: | :--- |
-| NATS client | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+NATS+client) |
 | OpenTelemetry tracing & metrics | `pkg` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+OpenTelemetry+SDK) |
 | Kafka / RabbitMQ client | `pkg` or `ffi` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Kafka+%2F+RabbitMQ+client) |
 
@@ -223,13 +223,14 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 - **`std.hot`** `(std)` — Zero-JIT `.lbc` hybrid hot-update runtime hooks (`LoadPatch`, `OnReload`, `RevertAll`).
 - **`std.ffi`** `(std)` — C ABI interop, `@Extern`, `@Export`, `@ReprC`, and `GcHandle` for embedding Lin in external hosts.
 - [lin-community/vecmath](https://github.com/lin-community/vecmath) `(pkg)` — Pure-Lin 2D/3D/4D vectors, 3x3 and 4x4 transformation matrices, quaternions, and AABB geometry math. `lin add lin-community/vecmath`
+- [lin-community/png](https://github.com/lin-community/png) `(pkg)` — Pure-Lin PNG image encoder and decoder supporting 8-bit color types and all 5 filters. `lin add lin-community/png`
 - [mogud/lin-godot](https://github.com/mogud/lin-godot) — Parcel Shift showcase demonstrating Godot 4 GDExtension bindings, codegen, and hot updates.
 
 ### Wanted
 
 | Item | Scope | Difficulty | Status | Claim / Discuss |
 | :--- | :---: | :---: | :---: | :--- |
-| PNG / JPEG image codec | `pkg` or `ffi` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Image+codec) |
+| JPEG / WebP image codec | `pkg` or `ffi` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Image+codec) |
 | Audio playback / DSP bindings (miniaudio, etc.) | `ffi` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Audio+bindings) |
 | SDL3 / Raylib / GLFW bindings | `ffi` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+SDL3+%2F+Raylib+bindings) |
 | WebGPU / Vulkan / OpenGL bindings | `ffi` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+WebGPU+%2F+Vulkan+bindings) |
@@ -243,13 +244,14 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 
 - **`core.arch` / `core.mmio` / `core.sync`** `(std)` — Bare-metal register access, interrupts, atomics, and `@NoGC` primitives for RV32IMFD, RV64IMFD, and ARM Cortex-M.
 - [lin-community/draw2d](https://github.com/lin-community/draw2d) `(pkg)` — Zero-dependency 2D software framebuffer, `@NoGC` raster primitives (RGB565/RGBA8888/Mono1), clipping, and built-in bitmap font renderer. `lin add lin-community/draw2d`
+- [lin-community/mqtt](https://github.com/lin-community/mqtt) `(pkg)` — Pure-Lin MQTT 3.1.1 and MQTT 5.0 packet codec and TCP client library built on `std.net`. `lin add lin-community/mqtt`
 
 ### Wanted
 
 | Item | Scope | Difficulty | Status | Claim / Discuss |
 | :--- | :---: | :---: | :---: | :--- |
 | MCU / board HAL packages (STM32, ESP32-C3, RP2040, etc.) | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+MCU+HAL+package) |
-| MQTT / CoAP IoT client | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+MQTT+client) |
+| CoAP IoT client | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+CoAP+client) |
 
 ---
 
@@ -276,12 +278,12 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 - **`std.hash`** `(std)` — Built-in CRC32, FNV-1a, and SHA-256.
 - [lin-community/hmac](https://github.com/lin-community/hmac) `(pkg)` — Pure-Lin SHA-512, SHA-384, HMAC (SHA-256/384/512), constant-time verification, and HKDF key derivation. `lin add lin-community/hmac`
 - [lin-community/jwt](https://github.com/lin-community/jwt) `(pkg)` — Pure-Lin RFC 7519 JSON Web Token (JWT) signing, constant-time verification (HS256/HS384/HS512), claims validation, and Bearer helpers. `lin add lin-community/jwt`
+- [lin-community/argon2](https://github.com/lin-community/argon2) `(pkg)` — Pure-Lin RFC 9106 Argon2id/Argon2i/Argon2d password hashing and PHC string format library. `lin add lin-community/argon2`
 
 ### Wanted
 
 | Item | Scope | Difficulty | Status | Claim / Discuss |
 | :--- | :---: | :---: | :---: | :--- |
-| Password hashing (Argon2 / bcrypt) | `pkg` or `ffi` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Argon2+%2F+bcrypt) |
 | AES-GCM / ChaCha20-Poly1305 / Ed25519 | `pkg` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Modern+crypto+primitives) |
 
 ---
@@ -316,12 +318,7 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 - [lin-community/semver](https://github.com/lin-community/semver) `(pkg)` — Pure-Lin SemVer 2.0.0 parser, comparator, and version constraint matcher. `lin add lin-community/semver`
 - [lin-community/glob](https://github.com/lin-community/glob) `(pkg)` — Pure-Lin glob pattern matcher supporting `*`, `**`, `?`, character classes, brace alternation, and filesystem matching. `lin add lin-community/glob`
 - [lin-community/markdown](https://github.com/lin-community/markdown) `(pkg)` — Pure-Lin CommonMark and GFM Markdown AST parser, safe HTML renderer, and heading/TOC extractor. `lin add lin-community/markdown`
-
-### Wanted
-
-| Item | Scope | Difficulty | Status | Claim / Discuss |
-| :--- | :---: | :---: | :---: | :--- |
-| Regular expressions (linear-time) | `pkg` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Regex+engine) |
+- [lin-community/regex](https://github.com/lin-community/regex) `(pkg)` — Pure-Lin, zero-dependency, linear-time regular expression engine using Thompson NFA and PikeVM. `lin add lin-community/regex`
 
 ---
 
@@ -332,12 +329,13 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 - [lin-community/tar](https://github.com/lin-community/tar) `(pkg)` — Pure-Lin POSIX ustar and GNU/PAX-compatible tar archive reader, writer, and safe filesystem extractor. `lin add lin-community/tar`
 - [lin-community/gzip](https://github.com/lin-community/gzip) `(pkg)` — Pure-Lin RFC 1951 DEFLATE, RFC 1950 zlib, and RFC 1952 gzip compression and decompression library. `lin add lin-community/gzip`
 - [lin-community/zip](https://github.com/lin-community/zip) `(pkg)` — Pure-Lin ZIP archive reader and writer with Store and Deflate support. `lin add lin-community/zip`
+- [lin-community/lz4](https://github.com/lin-community/lz4) `(pkg)` — Pure-Lin, zero-dependency LZ4 block and frame compression library with xxHash32. `lin add lin-community/lz4`
 
 ### Wanted
 
 | Item | Scope | Difficulty | Status | Claim / Discuss |
 | :--- | :---: | :---: | :---: | :--- |
-| `zstd` / `lz4` compression | `pkg` or `ffi` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+zstd+%2F+lz4+compression) |
+| `zstd` compression | `pkg` or `ffi` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+zstd+compression) |
 
 ---
 
@@ -348,12 +346,7 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 - **`std.gen`** `(std)` — SDK for third-party pure-Lin source generators registered via `[[generators]]` in `lin.toml`.
 - **`@Serialize`** `(std)` — Built-in reflection-free JSON `ToJson` / `FromJson` codegen.
 - [lin-community/derive](https://github.com/lin-community/derive) `(gen)` — Pure-Lin `std.gen` source generator for `@Debug`, `@Clone`, `@Builder`, and `@Eq` struct and enum derivations. `lin add lin-community/derive`
-
-### Wanted
-
-| Item | Scope | Difficulty | Status | Claim / Discuss |
-| :--- | :---: | :---: | :---: | :--- |
-| Declarative CLI parser generator | `gen` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+CLI+source+generator) |
+- [lin-community/cli-gen](https://github.com/lin-community/cli-gen) `(gen)` — Pure-Lin `std.gen` source generator for strongly typed CLI argument parsing, help text, and subcommand dispatch. `lin add lin-community/cli-gen`
 
 ---
 

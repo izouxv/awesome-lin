@@ -27,14 +27,14 @@
 
 | 行业领域 | 状态 | 当前可用 | 关键缺失 |
 | :--- | :---: | :--- | :--- |
-| [**CLI 与开发工具**](#cli-与开发工具) | 🟢 可用 | 单文件原生可执行文件、`std.cli`/`fs`/`path`/`json`/`log`、`ansi`、`table`、`progress`、`dotenv`、`toml`、`yaml`、`csv`、`glob`、`semver`、`uuid`、`ulid` | `regex`、交互式提示 / TUI |
+| [**CLI 与开发工具**](#cli-与开发工具) | 🟢 可用 | 单文件原生可执行文件、`std.cli`/`fs`/`path`/`json`/`log`、`cli-gen`、`ansi`、`table`、`progress`、`dotenv`、`toml`、`yaml`、`csv`、`glob`、`regex`、`semver`、`uuid`、`ulid` | 交互式提示 / TUI |
 | [**编辑器与工具链**](#编辑器与工具链) | 🟢 可用 | 内置 `lin lsp`、`fmt`、`test`、`bench`、`doc`、`packages`、`derive`、`tree-sitter-lin`、`lin-pkg-template`、DWARF 调试与 VS Code 插件 | Neovim / Zed / JetBrains 插件 |
 | [**Web 与后端服务**](#web-与后端服务) | 🟡 早期 | `std.http`/`net`、M:N 协程、IOCP/epoll/kqueue、零 libc 静态 Linux、`router`、`url`、`ws`、`jwt` | **TLS/HTTPS**、gRPC、GraphQL |
 | [**Web 前端与 WebAssembly**](#web-前端与-webassembly) | 🟡 早期 | WASM32 与 ES Module JS（`.mjs`）产物直出、`dts`（TS `.d.ts` 生成器）、在线案例（`Lin Arena`、`Lin Synth`、`Pixel Studio`） | DOM / Web API 绑定、UI 框架 |
-| [**游戏、图形与音频**](#游戏图形与音频) | 🟡 早期 | `--shared`/`--static`、零 JIT `.lbc` 热更、`std.ffi`、`std.gen`、`vecmath`、`draw2d`（见 `Parcel Shift`、`苔光防线`） | 可复用 Godot 4 GDExtension SDK、SDL3/Raylib/GLFW、WebGPU/Vulkan、图像/音频编解码 |
-| [**嵌入式、物联网与裸机**](#嵌入式物联网与裸机) | 🟡 早期 | `bare` 模式、`core.*`、RV32/64 与 Cortex-M `.elf`/`.bin`/`.hex`/`.uf2` 固件直出、`draw2d`（`@NoGC`）（见 `LinScope`） | MCU / 开发板 HAL 驱动、RTOS 绑定、MQTT / BLE / 传感器库 |
-| [**安全与密码学**](#安全与密码学) | 🟡 早期 | `std.hash`（CRC32、FNV-1a、SHA-256）、`hmac`（SHA-384/512、HMAC、HKDF）、`jwt`（HS256/384/512） | AES-GCM/ChaCha20/Ed25519、TLS/X.509、OAuth2、Argon2/bcrypt |
-| [**云原生与分布式系统**](#云原生与分布式系统) | 🟠 实验阶段 | 零 libc `FROM scratch` Linux 单文件、M:N 并发、`std.log`、`prometheus` 指标导出器 | 消息队列（NATS/Kafka/RabbitMQ）、OpenTelemetry、服务发现 |
+| [**游戏、图形与音频**](#游戏图形与音频) | 🟡 早期 | `--shared`/`--static`、零 JIT `.lbc` 热更、`std.ffi`、`std.gen`、`vecmath`、`draw2d`、`png`（见 `Parcel Shift`、`苔光防线`） | 可复用 Godot 4 GDExtension SDK、SDL3/Raylib/GLFW、WebGPU/Vulkan、JPEG/音频编解码 |
+| [**嵌入式、物联网与裸机**](#嵌入式物联网与裸机) | 🟡 早期 | `bare` 模式、`core.*`、RV32/64 与 Cortex-M `.elf`/`.bin`/`.hex`/`.uf2` 固件直出、`draw2d`（`@NoGC`）、`mqtt`（见 `LinScope`） | MCU / 开发板 HAL 驱动、RTOS 绑定、CoAP / BLE / 传感器库 |
+| [**安全与密码学**](#安全与密码学) | 🟡 早期 | `std.hash`（CRC32、FNV-1a、SHA-256）、`hmac`（SHA-384/512、HMAC、HKDF）、`jwt`（HS256/384/512）、`argon2`（Argon2id/i/d） | AES-GCM/ChaCha20/Ed25519、TLS/X.509、OAuth2 |
+| [**云原生与分布式系统**](#云原生与分布式系统) | 🟡 早期 | 零 libc `FROM scratch` Linux 单文件、M:N 并发、`std.log`、`prometheus` 指标导出器、`nats` 客户端 | Kafka/RabbitMQ、OpenTelemetry、服务发现 |
 | [**移动应用开发**](#移动应用开发) | 🟠 实验阶段 | 零 NDK/Xcode 直出 Android（16KB `.so`）、OHOS、iOS 与模拟器（`.a`/`.dylib`） | Kotlin / Swift / ArkTS 桥接生成器、移动端起始模板 |
 | [**桌面应用与 GUI**](#桌面应用与-gui) | 🟠 实验阶段 | 原生可执行文件与 C FFI 宿主互操作（见 `星际打字员`） | 跨平台 GUI 库、窗口/输入抽象、字体与 2D 渲染 |
 | [**数据、AI 与科学计算**](#数据ai-与科学计算) | 🟠 实验阶段 | `core.math`、`linalg`（向量/矩阵/张量、LU/QR/Cholesky/特征值）、`csv`、`std.json`、`std.rand` | DataFrame/Parquet、ONNX/llama.cpp 绑定、LLM HTTP 客户端、绘图可视化 |
@@ -161,12 +161,12 @@
 ### 已有
 
 - [lin-community/prometheus](https://github.com/lin-community/prometheus) `(pkg)` — 零依赖 Prometheus 指标收集与文本导出库，支持 `Counter`、`Gauge`、`Histogram`、`Summary`、多维标签与 `std.http` 端点导出。`lin add lin-community/prometheus`
+- [lin-community/nats](https://github.com/lin-community/nats) `(pkg)` — 基于 `std.net` 的纯 Lin NATS 文本协议客户端库，提供解耦的流式编解码器与消息头支持。`lin add lin-community/nats`
 
 ### 缺失 / 求补全
 
 | 项目 | 归属 | 难度 | 状态 | 认领 / 讨论 |
 | :--- | :---: | :---: | :---: | :--- |
-| NATS 客户端 | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+NATS+client) |
 | OpenTelemetry 追踪与指标 | `pkg` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+OpenTelemetry+SDK) |
 | Kafka / RabbitMQ 客户端 | `pkg` 或 `ffi` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Kafka+%2F+RabbitMQ+client) |
 
@@ -223,13 +223,14 @@
 - **`std.hot`** `(std)` — 零 JIT `.lbc` 混合热更新运行时钩子（`LoadPatch`、`OnReload`、`RevertAll`）。
 - **`std.ffi`** `(std)` — C ABI 互操作、`@Extern`、`@Export`、`@ReprC` 与 `GcHandle`。
 - [lin-community/vecmath](https://github.com/lin-community/vecmath) `(pkg)` — 纯 Lin 实现的 2D/3D/4D 向量、3x3/4x4 变换矩阵、四元数与包围盒几何数学库。`lin add lin-community/vecmath`
+- [lin-community/png](https://github.com/lin-community/png) `(pkg)` — 纯 Lin 实现的 PNG 图像编解码库，支持常见 8 位色彩类型与全部 5 种扫描行滤波器。`lin add lin-community/png`
 - [mogud/lin-godot](https://github.com/mogud/lin-godot) — Parcel Shift 实战案例，演示 Godot 4 GDExtension 绑定、代码生成与运行时热更。
 
 ### 缺失 / 求补全
 
 | 项目 | 归属 | 难度 | 状态 | 认领 / 讨论 |
 | :--- | :---: | :---: | :---: | :--- |
-| PNG / JPEG 图像编解码 | `pkg` 或 `ffi` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Image+codec) |
+| JPEG / WebP 图像编解码 | `pkg` 或 `ffi` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Image+codec) |
 | 音频播放 / DSP 绑定（如 miniaudio） | `ffi` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Audio+bindings) |
 | SDL3 / Raylib / GLFW 绑定 | `ffi` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+SDL3+%2F+Raylib+bindings) |
 | WebGPU / Vulkan / OpenGL 绑定 | `ffi` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+WebGPU+%2F+Vulkan+bindings) |
@@ -243,13 +244,14 @@
 
 - **`core.arch` / `core.mmio` / `core.sync`** `(std)` — 面向 RV32IMFD、RV64IMFD 与 ARM Cortex-M 的裸机寄存器访问、中断、原子操作与 `@NoGC` 原语。
 - [lin-community/draw2d](https://github.com/lin-community/draw2d) `(pkg)` — 零依赖极简 2D 帧缓冲与 `@NoGC` 绘图辅助库，支持 RGB565/RGBA8888/单色位图、裁剪、几何光栅化与内置点阵字体。`lin add lin-community/draw2d`
+- [lin-community/mqtt](https://github.com/lin-community/mqtt) `(pkg)` — 基于 `std.net` 的纯 Lin MQTT 3.1.1 与 MQTT 5.0 协议编解码及客户端库。`lin add lin-community/mqtt`
 
 ### 缺失 / 求补全
 
 | 项目 | 归属 | 难度 | 状态 | 认领 / 讨论 |
 | :--- | :---: | :---: | :---: | :--- |
 | MCU / 开发板 HAL 包（STM32、ESP32-C3、RP2040 等） | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+MCU+HAL+package) |
-| MQTT / CoAP 物联网客户端 | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+MQTT+client) |
+| CoAP 物联网客户端 | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+CoAP+client) |
 
 ---
 
@@ -276,12 +278,12 @@
 - **`std.hash`** `(std)` — 内置 CRC32、FNV-1a 与 SHA-256。
 - [lin-community/hmac](https://github.com/lin-community/hmac) `(pkg)` — 纯 Lin 实现的 SHA-512、SHA-384、HMAC（SHA-256/384/512）消息认证码与 HKDF 密钥派生库。`lin add lin-community/hmac`
 - [lin-community/jwt](https://github.com/lin-community/jwt) `(pkg)` — 纯 Lin 实现的 RFC 7519 JWT 签发、恒定时间验签（HS256/HS384/HS512）、声明校验与 OAuth2 Bearer 提取库。`lin add lin-community/jwt`
+- [lin-community/argon2](https://github.com/lin-community/argon2) `(pkg)` — 纯 Lin 实现的 RFC 9106 Argon2id/Argon2i/Argon2d 密码哈希与 PHC 字符串格式库。`lin add lin-community/argon2`
 
 ### 缺失 / 求补全
 
 | 项目 | 归属 | 难度 | 状态 | 认领 / 讨论 |
 | :--- | :---: | :---: | :---: | :--- |
-| 密码哈希（Argon2 / bcrypt） | `pkg` 或 `ffi` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Argon2+%2F+bcrypt) |
 | AES-GCM / ChaCha20-Poly1305 / Ed25519 | `pkg` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Modern+crypto+primitives) |
 
 ---
@@ -316,12 +318,7 @@
 - [lin-community/semver](https://github.com/lin-community/semver) `(pkg)` — 纯 Lin SemVer 2.0.0 解析、比较与版本约束匹配。`lin add lin-community/semver`
 - [lin-community/glob](https://github.com/lin-community/glob) `(pkg)` — 纯 Lin 实现的 Glob 通配符匹配库，支持 `*`、`**`、`?`、字符类、花括号分支与目录遍历匹配。`lin add lin-community/glob`
 - [lin-community/markdown](https://github.com/lin-community/markdown) `(pkg)` — 纯 Lin 实现的 CommonMark 与 GFM Markdown AST 解析器、防 XSS HTML 渲染器与目录提取库。`lin add lin-community/markdown`
-
-### 缺失 / 求补全
-
-| 项目 | 归属 | 难度 | 状态 | 认领 / 讨论 |
-| :--- | :---: | :---: | :---: | :--- |
-| 正则表达式引擎（线性时间） | `pkg` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Regex+engine) |
+- [lin-community/regex](https://github.com/lin-community/regex) `(pkg)` — 基于 Thompson NFA 与 PikeVM 的纯 Lin 零依赖线性时间正则表达式引擎。`lin add lin-community/regex`
 
 ---
 
@@ -332,12 +329,13 @@
 - [lin-community/tar](https://github.com/lin-community/tar) `(pkg)` — 纯 Lin 实现的 POSIX ustar 兼容 tar 归档读写、长路径扩展与安全目录解压库。`lin add lin-community/tar`
 - [lin-community/gzip](https://github.com/lin-community/gzip) `(pkg)` — 纯 Lin 实现的 RFC 1951 DEFLATE、RFC 1950 zlib 与 RFC 1952 gzip 压缩与解压缩库。`lin add lin-community/gzip`
 - [lin-community/zip](https://github.com/lin-community/zip) `(pkg)` — 纯 Lin 实现的 ZIP 归档读写库，支持 Store 与 Deflate 压缩。`lin add lin-community/zip`
+- [lin-community/lz4](https://github.com/lin-community/lz4) `(pkg)` — 纯 Lin 零依赖 LZ4 块与帧压缩解压库（内置 xxHash32 校验）。`lin add lin-community/lz4`
 
 ### 缺失 / 求补全
 
 | 项目 | 归属 | 难度 | 状态 | 认领 / 讨论 |
 | :--- | :---: | :---: | :---: | :--- |
-| `zstd` / `lz4` 压缩 | `pkg` 或 `ffi` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+zstd+%2F+lz4+compression) |
+| `zstd` 压缩 | `pkg` 或 `ffi` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+zstd+compression) |
 
 ---
 
@@ -348,12 +346,7 @@
 - **`std.gen`** `(std)` — 第三方纯 Lin 代码生成器 SDK（在 `lin.toml` 中通过 `[[generators]]` 注册）。
 - **`@Serialize`** `(std)` — 内置零反射 JSON `ToJson` / `FromJson` 代码生成。
 - [lin-community/derive](https://github.com/lin-community/derive) `(gen)` — 基于 `std.gen` 的纯 Lin 派生代码生成器，支持 `@Debug`、`@Clone`、`@Builder` 与 `@Eq` 自动生成。`lin add lin-community/derive`
-
-### 缺失 / 求补全
-
-| 项目 | 归属 | 难度 | 状态 | 认领 / 讨论 |
-| :--- | :---: | :---: | :---: | :--- |
-| 声明式 CLI 参数解析生成器 | `gen` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+CLI+source+generator) |
+- [lin-community/cli-gen](https://github.com/lin-community/cli-gen) `(gen)` — 基于 `std.gen` 的纯 Lin 命令行源码生成器，为注解结构体生成强类型参数解析、帮助文本与子命令分发。`lin add lin-community/cli-gen`
 
 ---
 
